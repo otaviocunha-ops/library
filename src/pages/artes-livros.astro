@@ -1,0 +1,29 @@
+---
+import {books} from '../data/books';
+import additions from '../data/shelf-additions.json';
+import {artwork} from '../data/book-artwork';
+const base=import.meta.env.BASE_URL;
+---
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Fólio · Artes originais das edições</title></head><body>
+<header><a href={base}>← Fólio</a><h1>As artes originais.</h1><p>Contracapa + lombada + capa. Imagens das mesmas edições da Amazon, com a perspectiva das lombadas corrigida.</p></header>
+<main>{books.map(book=><article data-artwork={book.id}><div class="heading"><h2>{book.title}</h2><a href={`https://www.amazon.com.br/dp/${book.asin}`} target="_blank" rel="noopener noreferrer">Fonte: Amazon ↗</a></div><canvas aria-label={`Arte aberta de ${book.title}`}></canvas><p class="status" role="status">Preparando imagens…</p>{artwork[book.id].note&&<p>{artwork[book.id].note}</p>}<button disabled>Baixar imagem única · PNG</button></article>)}{additions.map(book=><article><div class="heading"><h2>{book.title}</h2><a href={book.source} target="_blank" rel="noopener noreferrer">Fonte: Amazon ↗</a></div><img src={`${base}textures/books/${book.id}/diffuse.webp`} alt={`Contracapa, lombada e capa de ${book.title}`} loading="lazy" style="width:100%;max-height:700px;object-fit:contain"/><p>{book.finishNote}</p><p>{['diffuse.webp','bump.png','foil.png'].map(file=><a style="margin-right:24px" download href={`${base}textures/books/${book.id}/${file}`}>Baixar {file.split('.')[0]} ↓</a>)}</p></article>)}</main>
+<style is:global>body{margin:0;background:#f3f0e8;color:#262a24;font:15px/1.6 sans-serif}header,main{max-width:1100px;margin:50px auto;padding:0 24px}h1{font:52px Georgia;margin:20px 0}h2{font:28px Georgia}a{color:inherit}article{padding:25px 0 50px;border-top:1px solid #ccc}.heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.heading a,p{font-size:13px}canvas{display:block;width:100%;height:auto;max-height:700px;object-fit:contain;background:#e7e2d8}button{border:0;background:#263022;color:white;border-radius:24px;padding:14px 23px;cursor:pointer}button:disabled{opacity:.4}.status{font-weight:bold}@media(max-width:600px){h1{font-size:37px}.heading{display:block}canvas{margin-top:20px}}</style>
+<script>
+import {artwork} from '../data/book-artwork';
+import {originalImage,originalSpine} from '../scripts/original-artwork';
+const depths:Record<string,number>={'hobbit':.083,'duna':.115,'meia-noite':.064,'avesso':.054,'1984':.075,'pequeno-principe':.033};
+for(const article of document.querySelectorAll<HTMLElement>('[data-artwork]')){
+ const id=article.dataset.artwork!,spec=artwork[id],canvas=article.querySelector('canvas')!,status=article.querySelector('.status')!,button=article.querySelector('button')!;
+ (async()=>{
+  const [front,back,spine]=await Promise.all([originalImage(spec.front),spec.back?originalImage(spec.back):null,spec.spine?originalSpine(id):null]);
+  const height=1800,width=Math.round(height*front.naturalWidth/front.naturalHeight),depth=Math.round(height*depths[id]);canvas.width=width*2+depth;canvas.height=height;
+  const ctx=canvas.getContext('2d')!;
+  const missing=(x:number,w:number,label:string)=>{ctx.fillStyle='#e5e0d6';ctx.fillRect(x,0,w,height);ctx.save();ctx.translate(x+w/2,height/2);if(w<300)ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle='#786e60';ctx.font='28px sans-serif';ctx.fillText(label,0,0);ctx.restore();};
+  if(back){const crop=spec.backCrop||[0,0,1,1];ctx.drawImage(back,crop[0]*back.width,crop[1]*back.height,crop[2]*back.width,crop[3]*back.height,0,0,width,height);}else missing(0,width,'Contracapa original pendente');
+  if(spine)ctx.drawImage(spine,width,0,depth,height);else missing(width,depth,'Lombada original pendente');
+  ctx.drawImage(front,width+depth,0,width,height);
+  status.textContent=back&&spine?'Arte montada com imagens originais.':'Montagem parcial — falta uma imagem original.';button.disabled=false;
+  button.addEventListener('click',()=>{canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${id}-${back&&spine?'completa':'parcial'}.png`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');});
+ })().catch(()=>{status.textContent='Falha ao carregar imagens. Recarregue para tentar novamente.';});
+}
+</script></body></html>

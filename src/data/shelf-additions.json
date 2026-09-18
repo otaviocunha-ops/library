@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "sociedade-anel",
+    "title": "A Sociedade do Anel",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595084750",
+    "depth": 0.092,
+    "height": 1,
+    "ratio": 0.655310621242485,
+    "atlas": [
+      1007,
+      141,
+      1536
+    ],
+    "foilStrength": 0.65,
+    "source": "https://www.amazon.com.br/dp/8595084750",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/81hCVEC0ExL._SL1500_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/815o3g+yDSL._SL1500_.jpg"
+      },
+      {
+        "variant": "PT14",
+        "url": "https://m.media-amazon.com/images/I/71sGUpYEFnL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.335,
+        0.092
+      ],
+      [
+        0.382,
+        0.071
+      ],
+      [
+        0.385,
+        0.928
+      ],
+      [
+        0.339,
+        0.894
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "duas-torres",
+    "title": "As Duas Torres",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595084769",
+    "depth": 0.077,
+    "height": 1,
+    "ratio": 0.6650847457627118,
+    "atlas": [
+      1022,
+      118,
+      1536
+    ],
+    "foilStrength": 0.65,
+    "source": "https://www.amazon.com.br/dp/8595084769",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/81lQ5N0QwJL._SL1500_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81srK3F9X2L._SL1500_.jpg"
+      },
+      {
+        "variant": "PT14",
+        "url": "https://m.media-amazon.com/images/I/71bQOkNf+FL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.336,
+        0.096
+      ],
+      [
+        0.375,
+        0.078
+      ],
+      [
+        0.376,
+        0.936
+      ],
+      [
+        0.337,
+        0.909
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "retorno-rei",
+    "title": "O Retorno do Rei",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595084777",
+    "depth": 0.086,
+    "height": 1,
+    "ratio": 0.6878048780487804,
+    "atlas": [
+      1056,
+      132,
+      1536
+    ],
+    "foilStrength": 0.65,
+    "source": "https://www.amazon.com.br/dp/8595084777",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/71+4uDgt8JL._SL1500_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81HI+Dda6dL._SL1500_.jpg"
+      },
+      {
+        "variant": "PT14",
+        "url": "https://m.media-amazon.com/images/I/71L3ZwnBIKL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.327,
+        0.108
+      ],
+      [
+        0.37,
+        0.086
+      ],
+      [
+        0.373,
+        0.933
+      ],
+      [
+        0.33,
+        0.905
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "alice",
+    "title": "Alice no País das Maravilhas",
+    "author": "Lewis Carroll",
+    "asin": "8537801720",
+    "depth": 0.078,
+    "height": 0.86,
+    "ratio": 0.7239010989010989,
+    "atlas": [
+      1112,
+      139,
+      1536
+    ],
+    "foilStrength": 0,
+    "source": "https://www.amazon.com.br/dp/8537801720",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/91hq-bopcvL._SL1500_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81h1hTfmi+L._SL1500_.jpg"
+      },
+      {
+        "variant": "IN04",
+        "url": "https://m.media-amazon.com/images/I/81ZeDGLiYGL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.065,
+        0.101
+      ],
+      [
+        0.1,
+        0.109
+      ],
+      [
+        0.099,
+        0.948
+      ],
+      [
+        0.066,
+        0.932
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "orgulho-preconceito",
+    "title": "Orgulho e Preconceito",
+    "author": "Jane Austen",
+    "asin": "6583970104",
+    "depth": 0.086,
+    "height": 0.95,
+    "ratio": 0.6666666666666666,
+    "atlas": [
+      1024,
+      139,
+      1536
+    ],
+    "foilStrength": 0.9,
+    "source": "https://www.amazon.com.br/dp/6583970104",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/71BigezUagL._SL1200_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81aFR3ZovWL._SL1500_.jpg"
+      },
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/81wQGYcXfjL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.228,
+        0.17
+      ],
+      [
+        0.26,
+        0.16
+      ],
+      [
+        0.26,
+        0.852
+      ],
+      [
+        0.228,
+        0.842
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "fahrenheit",
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "asin": "8525052248",
+    "depth": 0.044,
+    "height": 0.96,
+    "ratio": 0.6671721000758151,
+    "atlas": [
+      1025,
+      70,
+      1536
+    ],
+    "foilStrength": 0,
+    "source": "https://www.amazon.com.br/dp/8525052248",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/51tAD6LyZ-L._SL1360_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81Np0KGQQFL._SL1500_.jpg"
+      },
+      {
+        "variant": "PT11",
+        "url": "https://m.media-amazon.com/images/I/71qk23ifapL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.115,
+        0.042
+      ],
+      [
+        0.141,
+        0.028
+      ],
+      [
+        0.141,
+        0.977
+      ],
+      [
+        0.115,
+        0.959
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "metamorfose",
+    "title": "A Metamorfose",
+    "author": "Franz Kafka",
+    "asin": "8594318782",
+    "depth": 0.03,
+    "height": 0.85,
+    "ratio": 0.7297008547008547,
+    "atlas": [
+      1121,
+      54,
+      1536
+    ],
+    "foilStrength": 0.25,
+    "source": "https://www.amazon.com.br/dp/8594318782",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/715JOcuqSSL._SL1021_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/613fhjH8fpL._SL1000_.jpg"
+      },
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/71C3ctoaikL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.134,
+        0.486
+      ],
+      [
+        0.136,
+        0.519
+      ],
+      [
+        0.728,
+        0.707
+      ],
+      [
+        0.732,
+        0.667
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "silmarillion",
+    "title": "O Silmarillion",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595084378",
+    "depth": 0.087,
+    "height": 1,
+    "ratio": 0.6666666666666666,
+    "atlas": [
+      1024,
+      134,
+      1536
+    ],
+    "foilStrength": 0.35,
+    "source": "https://www.amazon.com.br/dp/8595084378",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/81MoknVer8L._SL1500_.jpg"
+      },
+      {
+        "variant": "IN04",
+        "url": "https://m.media-amazon.com/images/I/81sNth0y6SL._SL1500_.jpg"
+      },
+      {
+        "variant": "IN02",
+        "url": "https://m.media-amazon.com/images/I/71ExWyb07vL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.207,
+        0.074
+      ],
+      [
+        0.304,
+        0.054
+      ],
+      [
+        0.314,
+        0.948
+      ],
+      [
+        0.22,
+        0.911
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "filhos-hurin",
+    "title": "Os Filhos de Húrin",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595085692",
+    "depth": 0.066,
+    "height": 0.99,
+    "ratio": 0.6586666666666666,
+    "atlas": [
+      1012,
+      102,
+      1536
+    ],
+    "foilStrength": 0.55,
+    "source": "https://www.amazon.com.br/dp/8595085692",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/91tO3AZhkcL._SL1500_.jpg"
+      },
+      {
+        "variant": "IN02",
+        "url": "https://m.media-amazon.com/images/I/810R+ucHdcL._SL1500_.jpg"
+      },
+      {
+        "variant": "FRNT",
+        "url": "https://m.media-amazon.com/images/I/71AASnYkLdL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.195,
+        0.048
+      ],
+      [
+        0.252,
+        0.032
+      ],
+      [
+        0.256,
+        0.947
+      ],
+      [
+        0.203,
+        0.923
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "beren-luthien",
+    "title": "Beren e Lúthien",
+    "author": "J. R. R. Tolkien",
+    "asin": "8595083665",
+    "depth": 0.065,
+    "height": 0.99,
+    "ratio": 0.6586666666666666,
+    "atlas": [
+      1012,
+      101,
+      1536
+    ],
+    "foilStrength": 0.55,
+    "source": "https://www.amazon.com.br/dp/8595083665",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/81XoKNXIkZL._SL1500_.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/91ILXV8Gh3L._SL1500_.jpg"
+      },
+      {
+        "variant": "IN02",
+        "url": "https://m.media-amazon.com/images/I/71dyRDFymsL._SL1500_.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.664,
+        0.041
+      ],
+      [
+        0.738,
+        0.06
+      ],
+      [
+        0.737,
+        0.929
+      ],
+      [
+        0.664,
+        0.957
+      ]
+    ],
+    "finishNote": "Bump e foil simulados artisticamente a partir da impressão; não são mapas medidos do exemplar físico."
+  },
+  {
+    "id": "jardim-secreto",
+    "title": "O Jardim Secreto",
+    "author": "Frances Hodgson Burnett",
+    "asin": "6583970376",
+    "depth": 0.065,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      69,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970376",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/71UHtNG+CWL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970376-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "revolucao-bichos",
+    "title": "A Revolução dos Bichos",
+    "author": "George Orwell",
+    "asin": "6583970228",
+    "depth": 0.04,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      43,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970228",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/81YzuMdpXpL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970228-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "memorias-subsolo",
+    "title": "Memórias do Subsolo",
+    "author": "Fiódor Dostoiévski",
+    "asin": "6583970082",
+    "depth": 0.046,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      49,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970082",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/81OZiffu1AL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970082-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "o-principe",
+    "title": "O Príncipe",
+    "author": "Nicolau Maquiavel",
+    "asin": "6583970120",
+    "depth": 0.042,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      45,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970120",
+    "images": [
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/81krdtwY1YL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970120-IN03.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "odisseia",
+    "title": "A Odisseia",
+    "author": "Homero",
+    "asin": "658397021X",
+    "depth": 0.075,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      80,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/658397021X",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/81ipACorGjL._SL1500_.jpg",
+        "file": "public/covers/originals/658397021X-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "tudo-rio",
+    "title": "Tudo é Rio",
+    "author": "Carla Madeira",
+    "asin": "6555871784",
+    "depth": 0.053,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      57,
+      1024
+    ],
+    "foilStrength": 0,
+    "source": "https://www.amazon.com.br/dp/6555871784",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/816Udvs9O7L._SL1500_.jpg",
+        "file": "public/covers/originals/6555871784-MAIN.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/81ZuLJhV04L._SL1500_.jpg",
+        "file": "public/covers/originals/6555871784-BACK.jpg"
+      },
+      {
+        "variant": "FRNT",
+        "url": "https://m.media-amazon.com/images/I/71pJb5Tb4mL._SL1500_.jpg",
+        "file": "public/covers/originals/6555871784-FRNT.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.052,
+        0.041
+      ],
+      [
+        0.111,
+        0.034
+      ],
+      [
+        0.111,
+        0.965
+      ],
+      [
+        0.052,
+        0.956
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "cartas-diabo",
+    "title": "Cartas de um Diabo a seu Aprendiz",
+    "author": "C. S. Lewis",
+    "asin": "857860184X",
+    "depth": 0.06,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      64,
+      1024
+    ],
+    "foilStrength": 0,
+    "source": "https://www.amazon.com.br/dp/857860184X",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/91w74bA251L._SL1500_.jpg",
+        "file": "public/covers/originals/857860184X-MAIN.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/911dVQt0v6L._SL1500_.jpg",
+        "file": "public/covers/originals/857860184X-BACK.jpg"
+      },
+      {
+        "variant": "IN02",
+        "url": "https://m.media-amazon.com/images/I/71g0nPG2szL._SL1500_.jpg",
+        "file": "public/covers/originals/857860184X-IN02.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.312,
+        0.052
+      ],
+      [
+        0.379,
+        0.038
+      ],
+      [
+        0.398,
+        0.968
+      ],
+      [
+        0.334,
+        0.95
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "crime-castigo",
+    "title": "Crime e Castigo",
+    "author": "Fiódor Dostoiévski",
+    "asin": "6583970201",
+    "depth": 0.105,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      112,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970201",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/81vM6DzWzgL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970201-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "morro-ventos",
+    "title": "O Morro dos Ventos Uivantes",
+    "author": "Emily Brontë",
+    "asin": "6583970074",
+    "depth": 0.075,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      80,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970074",
+    "images": [
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/71aEJ3yigeL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970074-IN03.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "diario-anne",
+    "title": "O Diário de Anne Frank",
+    "author": "Anne Frank",
+    "asin": "6583970112",
+    "depth": 0.072,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      77,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970112",
+    "images": [
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/81zPqyBA8FL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970112-IN03.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "irmaos-karamazov",
+    "title": "Os Irmãos Karamazov",
+    "author": "Fiódor Dostoiévski",
+    "asin": "6583970325",
+    "depth": 0.13,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      139,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970325",
+    "images": [
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/71pNpDXy+BL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970325-IN03.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "o-processo",
+    "title": "O Processo",
+    "author": "Franz Kafka",
+    "asin": "6583970260",
+    "depth": 0.067,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      71,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970260",
+    "images": [
+      {
+        "variant": "IN03",
+        "url": "https://m.media-amazon.com/images/I/81613bINWjL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970260-IN03.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "noites-brancas",
+    "title": "Noites Brancas",
+    "author": "Fiódor Dostoiévski",
+    "asin": "6583970155",
+    "depth": 0.037,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      39,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970155",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/817IN04UkvL._SL1500_.jpg",
+        "file": "public/covers/originals/6583970155-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "frankenstein",
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "asin": "8594540183",
+    "depth": 0.079,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      84,
+      1024
+    ],
+    "foilStrength": 0,
+    "source": "https://www.amazon.com.br/dp/8594540183",
+    "images": [
+      {
+        "variant": "MAIN",
+        "url": "https://m.media-amazon.com/images/I/61wqm194jbL._SL1200_.jpg",
+        "file": "public/covers/originals/8594540183-MAIN.jpg"
+      },
+      {
+        "variant": "BACK",
+        "url": "https://m.media-amazon.com/images/I/91v-3L4aF7L._SL1500_.jpg",
+        "file": "public/covers/originals/8594540183-BACK.jpg"
+      },
+      {
+        "variant": "FRNT",
+        "url": "https://m.media-amazon.com/images/I/71rkjneLQ4L._SL1200_.jpg",
+        "file": "public/covers/originals/8594540183-FRNT.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.247,
+        0.137
+      ],
+      [
+        0.305,
+        0.156
+      ],
+      [
+        0.316,
+        0.91
+      ],
+      [
+        0.263,
+        0.865
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  },
+  {
+    "id": "arte-sabedoria",
+    "title": "A Arte da Sabedoria",
+    "author": "Baltasar Gracián",
+    "asin": "6583970309",
+    "depth": 0.05,
+    "height": 0.96,
+    "ratio": 0.6669921875,
+    "atlas": [
+      683,
+      53,
+      1024
+    ],
+    "foilStrength": 0.45,
+    "source": "https://www.amazon.com.br/dp/6583970309",
+    "images": [
+      {
+        "variant": "IN01",
+        "url": "https://m.media-amazon.com/images/I/81B5HiaTw7L._SL1500_.jpg",
+        "file": "public/covers/originals/6583970309-IN01.jpg"
+      }
+    ],
+    "spineQuad": [
+      [
+        0.227,
+        0.167
+      ],
+      [
+        0.25,
+        0.156
+      ],
+      [
+        0.25,
+        0.859
+      ],
+      [
+        0.227,
+        0.846
+      ]
+    ],
+    "finishNote": "Capa, contracapa e lombada extraídas das fotografias da mesma edição na Amazon. Bump e foil são aproximações artísticas do acabamento."
+  }
+]

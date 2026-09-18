@@ -1,0 +1,61 @@
+---
+import FoldTransition from './FoldTransition.astro';
+interface Props { duration?: number; blur?: number; aspectRatio?: string; }
+const { duration = 1800, blur = 30, aspectRatio = '16 / 10' } = Astro.props;
+---
+<fold-carousel>
+  <FoldTransition duration={duration} blur={blur} aspectRatio={aspectRatio}>
+    <div class="content" slot="from"><slot name="from" /></div>
+    <div class="content" slot="to"><slot name="to" /></div>
+  </FoldTransition>
+  <div class="controls">
+    <button data-back type="button" aria-label="Voltar ao primeiro conteúdo">←</button>
+    <button data-toggle type="button">Próxima tela</button>
+    <button data-next type="button" aria-label="Avançar ao segundo conteúdo">→</button>
+    <label><span>Explore a dobra <output>0%</output></span><input type="range" min="0" max="1000" value="0" aria-label="Progresso da transição" /></label>
+  </div>
+  <p class="renderer-status" role="status" hidden>Não foi possível carregar o 3D. O conteúdo está no modo simplificado.</p>
+  <a class="model-link" href={`${import.meta.env.BASE_URL}models/glass-book.glb`} download="glass-book.glb">Baixar modelo do Blender (.glb)</a>
+  <p class="hint">Dobra no centro: a metade direita fecha sobre a esquerda. Arraste para percorrer o movimento.</p>
+</fold-carousel>
+<style>
+  fold-carousel { display:block; width:100%; --fold-radius:1.2cqw; }
+  .content{width:100%;height:100%}
+  .controls{display:flex;align-items:center;gap:10px;margin-top:20px;font:13px system-ui;color:inherit}
+  button{font:inherit;cursor:pointer;background:#252b36;color:#f6f7f9;border:1px solid #414754;border-radius:10px;padding:12px 17px}
+  button:hover{background:#363f4f}button:focus-visible,input:focus-visible{outline:2px solid #a9caff;outline-offset:4px}
+  label{flex:1;margin-left:20px}label span{display:flex;justify-content:space-between;font-size:11px;color:#a1a9b6;gap:15px}input{width:100%;accent-color:#b4ccf2;margin:10px 0 0;cursor:ew-resize}
+  .model-link{display:inline-block;margin-top:16px;font:12px system-ui;color:#b4ccf2;text-underline-offset:3px}
+  .renderer-status{font:12px system-ui;color:#e4bd8c}
+  .hint{font:11px system-ui;color:#878e9b;margin:16px 0 0}
+  @media(max-width:560px){.controls{flex-wrap:wrap}label{flex-basis:100%;margin:10px 0 0}button{flex:1;padding:12px 8px}}
+</style>
+<script>
+  type TransitionElement = HTMLElement & { progress:number; open():void; close():void; toggle():void; setProgress(value:number):void };
+  class FoldCarousel extends HTMLElement {
+    private abort?:AbortController;
+    async connectedCallback(){
+      if(this.abort)return;
+      const controller = this.abort = new AbortController();
+      await customElements.whenDefined('fold-transition');
+      if(controller.signal.aborted || !this.isConnected)return;
+      const fold=this.querySelector('fold-transition') as TransitionElement;
+      const range=this.querySelector('input')!;
+      const output=this.querySelector('output')!;
+      const toggle=this.querySelector<HTMLButtonElement>('[data-toggle]')!;
+      const options={signal:controller.signal};
+      const rendererStatus=this.querySelector<HTMLElement>('.renderer-status')!;
+      const updateRenderer=()=>{rendererStatus.hidden=fold.dataset.renderer!=='fallback';};
+      fold.addEventListener('foldrendererror',updateRenderer,options);
+      fold.addEventListener('foldchange',updateRenderer,options);updateRenderer();
+      this.querySelector('[data-back]')!.addEventListener('click',()=>fold.close(),options);
+      this.querySelector('[data-next]')!.addEventListener('click',()=>fold.open(),options);
+      toggle.addEventListener('click',()=>fold.toggle(),options);
+      range.addEventListener('input',()=>fold.setProgress(Number(range.value)/1000),options);
+      const update=()=>{range.value=String(Math.round(fold.progress*1000));output.value=`${Math.round(fold.progress*100)}%`;toggle.textContent=fold.progress>=.5?'Tela anterior':'Próxima tela';};
+      fold.addEventListener('foldchange',update,options);update();
+    }
+    disconnectedCallback(){this.abort?.abort();this.abort=undefined;}
+  }
+  if(!customElements.get('fold-carousel'))customElements.define('fold-carousel',FoldCarousel);
+</script>

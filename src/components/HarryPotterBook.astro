@@ -1,0 +1,32 @@
+---
+import GlassBook from './GlassBook.astro';
+const base=import.meta.env.BASE_URL;
+const spreads=[
+  'Folha de rosto e créditos da edição',
+  'Dedicatória e início do sumário',
+  'Continuação do sumário e ilustração do primeiro capítulo',
+  'Abertura do primeiro capítulo e página 2',
+  'Páginas 3 e 4',
+  'Páginas 5 e 6',
+  'Páginas 7 e 8',
+];
+---
+<div class="hp-book">
+  <GlassBook showControls={false} duration={1700} blur={30} aspectRatio="1966 / 1478" counterLabel="Dupla" label="Harry Potter, edição MinaLima. Abra a capa e arraste para folhear as sete duplas de páginas." bindingColor="#791d29" coverArtwork={`${base}covers/harry-potter-minalima.webp`}>
+    <article class="hp-cover" data-book-cover aria-label="Capa de Harry Potter, edição MinaLima">
+      <img src={`${base}covers/harry-potter-minalima.webp`} alt="Harry Potter and the Philosopher’s Stone, capa ilustrada MinaLima" width="1486" height="2209" loading="lazy" decoding="async" draggable="false"/>
+    </article>
+    {spreads.map((description,index)=><article class="hp-spread" aria-label={description}>
+      <img src={`${base}books/harry-potter/spread-${String(index+1).padStart(2,'0')}.webp`} alt={description} width="1966" height="1478" loading="lazy" decoding="async" draggable="false"/>
+    </article>)}
+  </GlassBook>
+</div>
+<style>
+  .hp-book{width:100%;position:relative}.hp-book magic-scene{position:absolute;inset:-18% -24% -25%;z-index:0;pointer-events:none;opacity:.9}.hp-book magic-scene canvas{width:100%;height:100%;display:block}.hp-book fold-transition{position:relative;z-index:1}
+  .hp-cover,.hp-spread{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+  .hp-cover{background:transparent}
+  .hp-cover img{display:block;margin-left:50%;width:50%;height:100%;object-fit:fill;max-width:none}
+  .hp-spread{background:#f4e7ce}
+  .hp-spread img{display:block;width:100%;height:100%;object-fit:contain;max-width:none}
+</style>
+<script>import '../scripts/magic-scene';</script>

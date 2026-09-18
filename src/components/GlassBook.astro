@@ -1,0 +1,161 @@
+---
+import FoldTransition from './FoldTransition.astro';
+interface Props {duration?:number;blur?:number;aspectRatio?:string;label?:string;counterLabel?:string;bindingColor?:string;coverArtwork?:string;showControls?:boolean;}
+const {duration=1600,blur=30,aspectRatio='16 / 10',label='Livro de páginas de vidro',counterLabel='Página',bindingColor,coverArtwork,showControls=true}=Astro.props;
+---
+<glass-book aria-label={label} data-counter-label={counterLabel}>
+  <div class="book-library" data-library hidden><slot /></div>
+  <FoldTransition coverArtwork={coverArtwork} bindingColor={bindingColor} duration={duration} blur={blur} aspectRatio={aspectRatio} label={label}>
+    <div class="page-mount" slot="from" data-current></div>
+    <div class="page-mount" slot="to" data-next-page></div>
+  </FoldTransition>
+  <nav class="book-controls" aria-label="Navegação do livro" hidden={!showControls}>
+    <button type="button" data-prev aria-label="Página anterior">←</button>
+    <span class="page-number" aria-live="polite"><span data-counter-prefix>{counterLabel} </span><output data-counter>1</output></span>
+    <button type="button" data-next aria-label="Próxima página">→</button>
+    <label>Virar página <input type="range" min="0" max="1000" value="0" aria-label="Posição da página de vidro" /></label>
+  </nav>
+  <p class="book-hint" hidden={!showControls}>Arraste da direita para a esquerda. Cada página revela a próxima através do vidro.</p>
+  <p data-status role="status" hidden></p>
+  <a class="model-link" href={`${import.meta.env.BASE_URL}models/glass-book-bound.glb?rev=slim-edges`} download="glass-book-bound.glb">Modelo 3D do livro</a>
+</glass-book>
+<style>
+  glass-book{display:block;--fold-radius:1.2cqw;padding-top:clamp(28px,6vw,60px)}
+  .page-mount{width:100%;height:100%}
+  .book-controls{display:flex;gap:14px;align-items:center;margin-top:clamp(44px,10vw,108px);font:13px system-ui}
+  button{font:inherit;font-size:20px;background:#202731;border:1px solid #3e4856;color:#edf2f8;border-radius:12px;width:48px;height:44px;cursor:pointer}
+  button:disabled{opacity:.3;cursor:default}
+  button:not(:disabled):hover{background:#333e4d}
+  glass-book[data-at-cover] [data-next]{width:auto;padding:0 18px;font-size:14px}
+  .page-number{font-size:12px;min-width:95px;text-align:center;color:#c1cbd8}
+  label{display:flex;align-items:center;gap:14px;margin-left:16px;flex:1;color:#9ba9bb;font-size:11px}
+  input{flex:1;min-width:70px;accent-color:#c5deed;cursor:ew-resize}
+  .book-hint,.model-link,[data-status]{font:11px system-ui;color:#94a2b3}
+  .book-hint{margin:18px 0 10px}.model-link{text-underline-offset:3px}
+  button:focus-visible,input:focus-visible{outline:2px solid #bed9f2;outline-offset:4px}
+  @media(max-width:560px){.book-controls{flex-wrap:wrap}label{flex-basis:100%;margin:2px 0 0}}
+</style>
+<script>
+  type Fold=HTMLElement & {progress:number;setProgress(p:number,emit?:boolean):void;animateTo(p:number):Promise<void>;refresh():Promise<void>};
+  class GlassBook extends HTMLElement {
+    private abort?:AbortController;
+    private pages:HTMLElement[]=[];
+    private fold!:Fold;
+    private library!:HTMLElement;
+    private current!:HTMLElement;
+    private nextMount!:HTMLElement;
+    private range!:HTMLInputElement;
+    private index=0;
+    private pair=0;
+    private preparing=false;
+    private animating=false;
+    private revision=0;
+
+    async connectedCallback(){
+      if(this.abort)return;
+      const lifecycle=this.abort=new AbortController(),options={signal:lifecycle.signal};
+      this.library=this.querySelector<HTMLElement>('[data-library]')!;
+      if(!this.pages.length)this.pages=Array.from(this.library.children) as HTMLElement[];
+      await customElements.whenDefined('fold-transition');
+      if(lifecycle.signal.aborted)return;
+      this.fold=this.querySelector('fold-transition') as Fold;
+      this.current=this.querySelector<HTMLElement>('[data-current]')!;
+      this.nextMount=this.querySelector<HTMLElement>('[data-next-page]')!;
+      this.range=this.querySelector<HTMLInputElement>('.book-controls input')!;
+      this.querySelector('[data-prev]')!.addEventListener('click',()=>{void this.go(this.index-1);},options);
+      this.querySelector('[data-next]')!.addEventListener('click',()=>{void this.go(this.index+1);},options);
+      this.range.addEventListener('input',()=>{if(!this.preparing&&!this.animating)this.fold.setProgress(Number(this.range.value)/1000);},options);
+      this.range.addEventListener('change',()=>{if(!this.preparing&&!this.animating)this.turn(this.fold.progress>=.5?1:0);},options);
+      // Progress changes every frame; labels and navigation only change at boundaries.
+      this.fold.addEventListener('foldchange',()=>this.updateProgress(),options);
+      this.fold.addEventListener('foldcomplete',()=>{void this.finish();},options);
+      this.fold.addEventListener('foldboundary',event=>{void this.go(this.index+(event as CustomEvent).detail.direction);},options);
+      this.fold.addEventListener('foldrendererror',()=>this.update(),options);
+      // Arrow keys navigate pages; retain Home/End/Space on the transition itself.
+      this.fold.addEventListener('keydown',event=>{
+        if(event.target!==this.fold||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+        event.preventDefault();event.stopImmediatePropagation();
+        void this.go(this.index+(event.key==='ArrowRight'?1:-1));
+      },{...options,capture:true});
+      if(this.pages.length<2){
+        this.current.replaceChildren(...this.pages);this.fold.setProgress(0);this.fold.setAttribute('data-book-busy','');
+        this.update();return;
+      }
+      await this.prepare(Math.min(this.index,this.pages.length-2),this.index===this.pages.length-1?1:0);
+    }
+
+    private async prepare(pair:number,progress:number){
+      // The next turn often uses the pair already captured by finish(). Reuse it.
+      if(this.current.firstElementChild===this.pages[pair]&&this.nextMount.firstElementChild===this.pages[pair+1]){
+        this.pair=pair;this.fold.setProgress(progress,false);this.fold.removeAttribute('data-book-busy');this.update();return;
+      }
+      const revision=++this.revision;
+      this.preparing=true;this.fold.setAttribute('data-book-busy','');this.pair=pair;this.update();
+      // Hidden pages stay lazy. Decode just the pair before capturing it for WebGL.
+      await Promise.all([this.pages[pair],this.pages[pair+1]].flatMap(page=>
+        Array.from(page.querySelectorAll('img')).map(async image=>{
+          image.loading='eager';
+          await image.decode().catch(()=>{});
+        })
+      ));
+      if(revision!==this.revision||!this.isConnected)return;
+      // Move originals, keeping listeners and form state. Never clone interactive page DOM.
+      this.library.append(...Array.from(this.current.children),...Array.from(this.nextMount.children));
+      this.current.replaceChildren(this.pages[pair]);this.nextMount.replaceChildren(this.pages[pair+1]);
+      this.fold.toggleAttribute('data-cover-turn',this.pages[pair].hasAttribute('data-book-cover'));
+      this.fold.setProgress(progress,false);
+      await this.fold.refresh();
+      if(revision!==this.revision||!this.isConnected)return;
+      this.preparing=false;this.fold.removeAttribute('data-book-busy');this.update();
+    }
+
+    async go(index:number){
+      if(this.preparing||this.animating||this.fold.hasAttribute('data-dragging'))return;
+      if(index<0||index>=this.pages.length||Math.abs(index-this.index)!==1)return;
+      const forward=index>this.index;
+      await this.prepare(forward?this.index:this.index-1,forward?0:1);
+      if(!this.isConnected||this.preparing)return;
+      this.turn(forward?1:0);
+    }
+    private turn(target:number){
+      this.animating=true;this.fold.setAttribute('data-book-busy','');this.update();
+      void this.fold.animateTo(target);
+    }
+    private async finish(){
+      if(this.preparing||!this.isConnected||this.pages.length<2)return;
+      this.animating=false;
+      this.index=this.pair+(this.fold.progress>=.5?1:0);
+      const pair=Math.min(this.index,this.pages.length-2);
+      await this.prepare(pair,this.index===this.pages.length-1?1:0);
+    }
+    private update(){
+      if(!this.fold)return;
+      const busy=this.preparing||this.animating;
+      this.querySelector<HTMLButtonElement>('[data-prev]')!.disabled=busy||this.index===0;
+      this.querySelector<HTMLButtonElement>('[data-next]')!.disabled=busy||this.index>=this.pages.length-1;
+      this.range.disabled=busy||this.pages.length<2;
+      this.updateProgress();
+      const hasCover=this.pages[0]?.hasAttribute('data-book-cover');
+      const atCover=!!hasCover&&this.index===0;
+      this.toggleAttribute('data-at-cover',atCover);
+      const counter=this.querySelector<HTMLOutputElement>('[data-counter]')!;
+      counter.value=atCover?'Capa':`${this.pages.length ? this.index+(hasCover?0:1) : 0} / ${this.pages.length-(hasCover?1:0)}`;
+      this.querySelector<HTMLElement>('[data-counter-prefix]')!.textContent=atCover?'':`${this.dataset.counterLabel||'Página'} `;
+      this.querySelector<HTMLElement>('.book-hint')!.textContent=atCover?'Mova o cursor para explorar os detalhes. Clique na capa ou arraste para abrir.':'Arraste da direita para a esquerda. Cada página revela a próxima através do vidro.';
+      const next=this.querySelector<HTMLButtonElement>('[data-next]')!;
+      next.textContent=atCover?'Abrir livro':'→';next.setAttribute('aria-label',atCover?'Abrir a capa':'Próxima dupla de páginas');
+      this.querySelector('[data-prev]')!.setAttribute('aria-label',hasCover&&this.index===1?'Fechar a capa':'Dupla de páginas anterior');
+      const status=this.querySelector<HTMLElement>('[data-status]')!;
+      status.hidden=this.fold.dataset.renderer!=='fallback';
+      status.textContent='O efeito 3D está indisponível; a navegação usa uma troca simples.';
+    }
+    private updateProgress(){
+      const value=String(Math.round(this.fold.progress*1000));
+      if(this.range.value!==value)this.range.value=value;
+    }
+    disconnectedCallback(){
+      ++this.revision;this.abort?.abort();this.abort=undefined;this.preparing=false;this.animating=false;
+    }
+  }
+  if(!customElements.get('glass-book'))customElements.define('glass-book',GlassBook);
+</script>

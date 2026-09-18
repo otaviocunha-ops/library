@@ -1,0 +1,88 @@
+---
+interface Props {
+  progress?: number;
+  duration?: number;
+  blur?: number;
+  aspectRatio?: string;
+  label?: string;
+  interactive?: boolean;
+  class?: string;
+  bindingColor?: string;
+  coverArtwork?: string;
+}
+const {
+  progress = 0,
+  duration = 1800,
+  blur = 30,
+  aspectRatio = '16 / 10',
+  label = 'Transição entre conteúdos. Use as setas para avançar ou voltar.',
+  interactive = true,
+  class: className,
+  bindingColor,
+  coverArtwork,
+} = Astro.props;
+const initial = Math.max(0, Math.min(1, progress));
+---
+<fold-transition
+  class={className}
+  data-endpoint={initial === 0 ? 'from' : initial === 1 ? 'to' : 'transition'}
+  data-face={initial < .5 ? 'from' : 'to'}
+  data-progress={initial}
+  data-cover-artwork={coverArtwork}
+  data-binding-color={bindingColor}
+  data-duration={duration}
+  data-blur={blur}
+  data-interactive={String(interactive)}
+  style={`--fold-progress:${initial};--fold-ratio:${aspectRatio}`}
+  tabindex={interactive ? 0 : undefined}
+  role="group"
+  aria-label={label}
+>
+  <div class="fold-live" data-from aria-hidden={initial !== 0 ? 'true' : 'false'} inert={initial !== 0}>
+    <slot name="from" />
+  </div>
+  <div class="fold-live" data-to aria-hidden={initial !== 1 ? 'true' : 'false'} inert={initial !== 1}>
+    <slot name="to" />
+  </div>
+  <canvas class="fold-surface" aria-hidden="true"></canvas>
+</fold-transition>
+<style>
+  fold-transition {
+    --fold-progress:0;--fold-energy:0;--fold-fallback-angle:0deg;--fold-fallback-scale:1;
+    position:relative;display:block;isolation:isolate;container-type:inline-size;
+    aspect-ratio:var(--fold-ratio,16 / 10);
+    border-radius:var(--fold-radius,1.2cqw);
+    background:transparent;
+  }
+  fold-transition[data-interactive='true']{touch-action:pan-y;cursor:ew-resize}
+  fold-transition:focus-visible{outline:2px solid currentColor;outline-offset:8px}
+  .fold-live{position:absolute;inset:0;overflow:hidden;border-radius:var(--fold-radius,1.2cqw);opacity:0;pointer-events:none;z-index:1}
+  .fold-surface{position:absolute;left:-20%;top:-20%;width:140%;height:140%;display:block;opacity:0;pointer-events:none}
+  fold-transition[data-face='from'] [data-from],
+  fold-transition[data-face='to'] [data-to]{opacity:1}
+  fold-transition[data-endpoint='from'] [data-from],
+  fold-transition[data-endpoint='to'] [data-to]{pointer-events:auto}
+  /* During WebGL motion both full HTML surfaces disappear, including their backgrounds. */
+  fold-transition[data-renderer='webgl'][data-endpoint='transition'] .fold-live{opacity:0}
+  /* The frame stays visible at rest; live HTML overlays only the display aperture. */
+  fold-transition[data-renderer='webgl'] .fold-surface{opacity:1}
+  /* If WebGL is unavailable, retain a readable static face instead of a false fold. */
+  fold-transition:not([data-renderer='webgl'])[data-endpoint='transition'] .fold-live{
+    filter:blur(calc(var(--fold-energy) * 8px));
+  }
+  fold-transition[data-cover-turn][data-cover-material][data-renderer='webgl'][data-endpoint='from'] .fold-live{opacity:0}
+  /* The cover occupies the right half of the same scene, centered while closed. */
+  fold-transition[data-cover-turn] .fold-live{transform:translateX(calc(-25% * (1 - var(--fold-progress))))}
+  fold-transition[data-dragging]{user-select:none}
+  @media(prefers-reduced-motion:reduce){
+    .fold-surface{display:none}
+    fold-transition[data-cover-turn][data-cover-material][data-renderer='webgl'][data-endpoint='from'] .fold-live{opacity:1}
+    fold-transition[data-renderer='webgl'][data-endpoint='transition'][data-face='from'] [data-from],
+    fold-transition[data-renderer='webgl'][data-endpoint='transition'][data-face='to'] [data-to]{opacity:1}
+    .fold-live{transform:none!important;filter:none!important}
+    fold-transition[data-cover-turn] .fold-live{transform:translateX(calc(-25% * (1 - var(--fold-progress))))!important}
+  }
+</style>
+<script>
+  import '../scripts/fold-transition';
+</script>

@@ -1,0 +1,91 @@
+---
+import InteractiveBooks from '../components/InteractiveBooks.astro';
+import HarryPotterBook from '../components/HarryPotterBook.astro';
+import DinosaurPopup from '../components/DinosaurPopup.astro';
+import MidnightCollage from '../components/MidnightCollage.astro';
+import { books } from '../data/books';
+import additions from '../data/shelf-additions.json';
+import '../styles/storefront.css';
+import '../styles/wizard-hall.css';
+const categories=['Todos','Romance','Fantasia','Ficção científica','Literatura brasileira','Clássicos'];
+const base=import.meta.env.BASE_URL;
+const cover=(id:string)=>`${base}covers/${id}.jpg`;
+const render=(id:string,size=1200)=>`${base}books/${id}-${size}.webp`;
+const amazon=(asin:string)=>`https://www.amazon.com.br/dp/${asin}`;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#faf9f6"/>
+  <title>Fólio — Abra um livro. O mundo se abre.</title>
+  <meta name="description" content="Uma seleção de livros para descobrir novos mundos. Explore a curadoria Fólio, folheie histórias e encontre sua próxima leitura."/>
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml"/>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="global-header"><div class="nav-shell">
+  <a class="wordmark" href={base} aria-label="Fólio, início">fólio<span>livros</span></a>
+  <nav class="main-nav" id="main-nav" aria-label="Principal"><a href="#destaques">Descobrir</a><a href="#colecao">Livros</a><a href="#folhear">A experiência</a></nav>
+  <div class="nav-tools">
+    <button class="icon-button" data-search-open aria-label="Buscar um livro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="icon-button saved-nav" data-saved-open aria-label="Abrir minha lista de leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span data-saved-count>0</span></button>
+    <button class="icon-button menu-toggle" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</div></header>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy" data-reveal><p class="eyebrow">BOAS HISTÓRIAS. NOVOS COMEÇOS.</p><h1 id="hero-title">Abra um livro.<br/><em>O mundo se abre.</em></h1><p class="hero-description">Para viver outras vidas.<br class="mobile-break"/> E descobrir um pouco mais da sua.</p><div class="hero-actions"><a class="pill-button" href="#colecao">Explore a seleção ↗</a><a class="text-link" href="#folhear">Experimente folhear ＋</a></div></div>
+    <InteractiveBooks parallax />
+    <div class="hero-foot"><span>Uma seleção para quem ama se perder em páginas.</span><a href="#destaques" aria-label="Ver destaques">↓</a></div>
+  </section>
+  <section class="library-shelf" id="destaques" aria-labelledby="highlights-title">
+    <div class="shelf-sticky">
+    <div class="shelf-heading shell"><div><p class="eyebrow">A ESTANTE FÓLIO · 31 VOLUMES</p><h2 id="highlights-title">Histórias que encontram<br/><em>um lugar na sua vida.</em></h2></div><p>Uma lombada. Um universo.<br/>Escolha por onde começar.</p></div>
+    <div class="shelf-destination" aria-hidden="true"><div class="shelf-fallback">{books.map(book=><img src={render(book.id,600)} alt="" width="600" height="900" loading="lazy"/>)}</div></div>
+    </div>
+  </section>
+  <section class="midnight-room" id="meia-noite" aria-labelledby="midnight-title">
+    <div class="midnight-sticky">
+    <MidnightCollage />
+    <div class="midnight-destination" aria-hidden="true"><img class="midnight-fallback" src={`${base}covers/meia-noite.jpg`} alt="" loading="lazy"/></div>
+    <div class="midnight-controls"><button class="curtain-pull" type="button" data-midnight-light aria-pressed="false" aria-label="Puxe para fechar as cortinas" title="Puxe ou clique para fechar as cortinas"><span class="curtain-cord" aria-hidden="true"></span><span class="curtain-grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9l5 5 5-5M12 4v10"/></svg></span></button><div class="room-light-controls"><button type="button" data-room-light="pendant" aria-pressed="false" aria-label="Desligar lustre"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v8M6 11h20c0 9-5 13-10 13S6 20 6 11ZM16 24v4M4 29l3-3m21 3-3-3"/></svg><span>Lustre</span></button><button type="button" data-room-light="reading" aria-pressed="false" aria-label="Desligar abajur"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12l5 15H5ZM16 19v9M10 29h12"/></svg><span>Abajur</span></button></div></div>
+    </div>
+  </section>
+  <section class="reading-room wizard-hall" id="folhear" aria-label="Livro interativo de Harry Potter">
+   <div class="wizard-sticky">
+    <magic-scene aria-hidden="true"><canvas></canvas></magic-scene>
+    <div class="reading-book"><HarryPotterBook /></div>
+   </div>
+  </section>
+  <DinosaurPopup />
+  <section class="catalog section-gray" id="colecao" aria-labelledby="catalog-title"><div class="shell">
+    <div class="section-heading" data-reveal><h2 id="catalog-title">Seu próximo<br/><span>capítulo está aqui.</span></h2><p>Seis livros. Muitas formas<br/>de ver o mundo.</p></div>
+    <div class="catalog-toolbar"><div class="genre-filters" role="group" aria-label="Filtrar livros por categoria">{categories.map((category,i)=><button data-filter={category} aria-pressed={i===0?'true':'false'}>{category}</button>)}</div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="book-search" type="search" placeholder="Título ou autor" aria-label="Buscar por título ou autor"/></label></div>
+    <div class="catalog-status"><p data-catalog-status aria-live="polite">6 livros selecionados</p><button data-clear-filters hidden>Limpar filtros ×</button></div>
+    <div class="book-grid">{books.map(book=><article class="book-card" data-book-card data-book-id={book.id} data-category={book.category} data-search={`${book.title} ${book.author}`}>
+      <div class={`book-card-art ${book.tone}`}><button class="save-button" data-save={book.id} aria-pressed="false" aria-label={`Salvar ${book.title} na lista`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button><button class="book-image-button" data-detail={book.id} aria-label={`Ver detalhes de ${book.title}`}><img src={render(book.id,600)} alt={book.title} width="600" height="900" loading="lazy"/></button></div>
+      <div class="book-card-copy"><p class="eyebrow">{book.category}</p><h3><button data-detail={book.id}>{book.title}</button></h3><p>{book.author}</p><div class="book-card-actions"><button class="text-link" data-detail={book.id}>Conhecer ＋</button><a href={amazon(book.asin)} target="_blank" rel="noopener noreferrer">Ver na Amazon ↗</a></div></div>
+    </article>)}</div>
+    <div class="empty-state" data-empty hidden><span aria-hidden="true">⌕</span><h3>Nenhum livro por aqui. Ainda.</h3><p>Tente outra busca ou salve seus favoritos usando o marcador.</p><button class="pill-button" data-reset-catalog>Ver todos os livros</button></div>
+  </div></section>
+  <section class="worlds shell" aria-labelledby="worlds-title"><div class="section-heading" data-reveal><h2 id="worlds-title">Para onde você<br/><span>quer ir agora?</span></h2></div><div class="world-grid">
+    <article class="world-card far" data-reveal><div><p class="eyebrow">ALÉM DO CONHECIDO</p><h3>Bem longe.<br/>Sem sair daqui.</h3><button class="light-link" data-collection="Ficção científica">Explore outros mundos ↗</button></div><img src={render('duna',600)} alt="Duna, de Frank Herbert" width="600" height="900" loading="lazy"/></article>
+    <article class="world-card within" data-reveal><div><p class="eyebrow">MAIS PERTO DE VOCÊ</p><h3>Uma pausa.<br/>Mil possibilidades.</h3><button class="light-link" data-collection="Romance">Encontre seu romance ↗</button></div><img src={render('meia-noite',600)} alt="A Biblioteca da Meia-Noite, de Matt Haig" width="600" height="900" loading="lazy"/></article>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="shell"><div class="footer-top"><a class="wordmark" href={base}>fólio<span>livros</span></a><p>Um mundo inteiro.<br/>Uma página de cada vez.</p><nav aria-label="Rodapé"><a href="#colecao">Os livros</a><a href="#folhear">A experiência</a><button data-saved-open>Minha lista</button></nav></div><div class="footer-bottom"><span>© 2026 Fólio · Curadoria literária</span><span>Capas e obras pertencem aos respectivos titulares. Compras realizadas na Amazon.</span></div></div></footer>
+{books.map(book=><dialog class="book-dialog" id={`detail-${book.id}`} aria-labelledby={`title-${book.id}`}>
+  <button class="dialog-close icon-button" data-dialog-close aria-label="Fechar detalhes">×</button>
+  <div class={`dialog-art ${book.tone}`}><img src={render(book.id,600)} alt={book.title} width="600" height="900" loading="lazy"/></div>
+  <div class="dialog-copy"><p class="eyebrow">{book.category} · {book.publisher}</p><h2 id={`title-${book.id}`}>{book.title}</h2><p class="dialog-author">{book.author}</p><p>{book.description}</p><p class="editor-note">{book.note}</p><a class="pill-button" href={amazon(book.asin)} target="_blank" rel="noopener noreferrer">Ver edição na Amazon ↗</a><button class="dialog-save text-link" data-save={book.id} aria-pressed="false">Salvar na minha lista ＋</button><small>Preço e disponibilidade na página da edição.</small></div>
+</dialog>)}
+{additions.map(book=><><button hidden data-detail={book.id} aria-label={`Ver ${book.title}`}></button><dialog class="book-dialog" id={`detail-${book.id}`} aria-labelledby={`title-${book.id}`}>
+  <button class="dialog-close icon-button" data-dialog-close aria-label="Fechar detalhes">×</button>
+  <div class="dialog-art"><img src={cover(book.id)} alt={book.title} width="600" height="900" loading="lazy" style="object-fit:contain"/></div>
+  <div class="dialog-copy"><p class="eyebrow">NA ESTANTE FÓLIO</p><h2 id={`title-${book.id}`}>{book.title}</h2><p class="dialog-author">{book.author}</p><a class="pill-button" href={book.source} target="_blank" rel="noopener noreferrer">Ver edição na Amazon ↗</a></div>
+</dialog></>)}
+<div class="toast" role="status" data-toast></div>
+<script>import '../scripts/storefront';</script>
+</body>
+</html>

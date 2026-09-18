@@ -1,0 +1,275 @@
+[
+  {
+    "id": "meia-noite",
+    "source": "https://www.amazon.com.br/dp/6558380544",
+    "images": [
+      {
+        "file": "meia-noite-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/81iqH8dpjuL.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "meia-noite-BACK.jpg",
+        "url": "https://m.media-amazon.com/images/I/81rTSs7auzL.jpg",
+        "variant": "BACK"
+      },
+      {
+        "file": "meia-noite-FRNT.jpg",
+        "url": "https://m.media-amazon.com/images/I/71M1u0K+Z6L.jpg",
+        "variant": "FRNT"
+      },
+      {
+        "file": "meia-noite-IN28.jpg",
+        "url": "https://m.media-amazon.com/images/I/71M1u0K+Z6L.jpg",
+        "variant": "IN28"
+      }
+    ]
+  },
+  {
+    "id": "hobbit",
+    "source": "https://www.amazon.com.br/dp/8595084742",
+    "images": [
+      {
+        "file": "hobbit-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/91M9xPIf10L.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "hobbit-IN01.jpg",
+        "url": "https://m.media-amazon.com/images/I/814jxjt74iL.jpg",
+        "variant": "IN01"
+      },
+      {
+        "file": "hobbit-IN02.jpg",
+        "url": "https://m.media-amazon.com/images/I/81+yhA7sjlL.jpg",
+        "variant": "IN02"
+      },
+      {
+        "file": "hobbit-IN03.jpg",
+        "url": "https://m.media-amazon.com/images/I/91huSRrEHNL.jpg",
+        "variant": "IN03"
+      },
+      {
+        "file": "hobbit-IN04.jpg",
+        "url": "https://m.media-amazon.com/images/I/81Eys9h4yRL.jpg",
+        "variant": "IN04"
+      },
+      {
+        "file": "hobbit-PT01.jpg",
+        "url": "https://m.media-amazon.com/images/I/81iSuwAnoPL.jpg",
+        "variant": "PT01"
+      },
+      {
+        "file": "hobbit-PT02.jpg",
+        "url": "https://m.media-amazon.com/images/I/813oATxj2yL.jpg",
+        "variant": "PT02"
+      },
+      {
+        "file": "hobbit-PT31.jpg",
+        "url": "https://m.media-amazon.com/images/I/510DBrPcRxL.jpg",
+        "variant": "PT31"
+      }
+    ]
+  },
+  {
+    "id": "duna",
+    "source": "https://www.amazon.com.br/dp/857657313X",
+    "images": [
+      {
+        "file": "duna-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/81zN7udGRUL.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "duna-BACK.jpg",
+        "url": "https://m.media-amazon.com/images/I/81ooFNSzr7L.jpg",
+        "variant": "BACK"
+      },
+      {
+        "file": "duna-FRNT.jpg",
+        "url": "https://m.media-amazon.com/images/I/61c7+L+pYOL.jpg",
+        "variant": "FRNT"
+      },
+      {
+        "file": "duna-IN01.jpg",
+        "url": "https://m.media-amazon.com/images/I/41j-TZkEUtL.jpg",
+        "variant": "IN01"
+      },
+      {
+        "file": "duna-IN02.jpg",
+        "url": "https://m.media-amazon.com/images/I/41T8cIQ3o9L.jpg",
+        "variant": "IN02"
+      },
+      {
+        "file": "duna-IN03.jpg",
+        "url": "https://m.media-amazon.com/images/I/51s1qGA6UQL.jpg",
+        "variant": "IN03"
+      },
+      {
+        "file": "duna-IN04.jpg",
+        "url": "https://m.media-amazon.com/images/I/51oueoUQ6HL.jpg",
+        "variant": "IN04"
+      },
+      {
+        "file": "duna-IN27.jpg",
+        "url": "https://m.media-amazon.com/images/I/71YJ3piq-FL.jpg",
+        "variant": "IN27"
+      },
+      {
+        "file": "duna-PT01.jpg",
+        "url": "https://m.media-amazon.com/images/I/410h6AWXjYL.jpg",
+        "variant": "PT01"
+      },
+      {
+        "file": "duna-PT02.jpg",
+        "url": "https://m.media-amazon.com/images/I/51WuuTSSfML.jpg",
+        "variant": "PT02"
+      }
+    ]
+  },
+  {
+    "id": "pequeno-principe",
+    "source": "https://www.amazon.com.br/dp/8595081514",
+    "images": [
+      {
+        "file": "pequeno-principe-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/81TmOZIXvzL.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "pequeno-principe-BACK.jpg",
+        "url": "https://m.media-amazon.com/images/I/8141EVUbO-L.jpg",
+        "variant": "BACK"
+      },
+      {
+        "file": "pequeno-principe-IN01.jpg",
+        "url": "https://m.media-amazon.com/images/I/61cbEET+cLL.jpg",
+        "variant": "IN01"
+      },
+      {
+        "file": "pequeno-principe-IN02.jpg",
+        "url": "https://m.media-amazon.com/images/I/71HlCXorlIL.jpg",
+        "variant": "IN02"
+      },
+      {
+        "file": "pequeno-principe-IN03.jpg",
+        "url": "https://m.media-amazon.com/images/I/81U+BAzpPXL.jpg",
+        "variant": "IN03"
+      },
+      {
+        "file": "pequeno-principe-IN04.jpg",
+        "url": "https://m.media-amazon.com/images/I/71nvn5I8y8L.jpg",
+        "variant": "IN04"
+      },
+      {
+        "file": "pequeno-principe-IN05.jpg",
+        "url": "https://m.media-amazon.com/images/I/71U3flc78cL.jpg",
+        "variant": "IN05"
+      }
+    ]
+  },
+  {
+    "id": "1984",
+    "source": "https://www.amazon.com.br/dp/8535914846",
+    "images": [
+      {
+        "file": "1984-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/819js3EQwbL.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "1984-BACK.jpg",
+        "url": "https://m.media-amazon.com/images/I/812YrJzjlIL.jpg",
+        "variant": "BACK"
+      },
+      {
+        "file": "1984-IN01.jpg",
+        "url": "https://m.media-amazon.com/images/I/61IZzJa5YLL.jpg",
+        "variant": "IN01"
+      },
+      {
+        "file": "1984-IN02.jpg",
+        "url": "https://m.media-amazon.com/images/I/71+giv1tsUL.jpg",
+        "variant": "IN02"
+      },
+      {
+        "file": "1984-IN03.jpg",
+        "url": "https://m.media-amazon.com/images/I/61B0W36S4LL.jpg",
+        "variant": "IN03"
+      },
+      {
+        "file": "1984-IN04.jpg",
+        "url": "https://m.media-amazon.com/images/I/41X3HwwBdEL.jpg",
+        "variant": "IN04"
+      },
+      {
+        "file": "1984-IN05.jpg",
+        "url": "https://m.media-amazon.com/images/I/71LoeWm2U2L.jpg",
+        "variant": "IN05"
+      },
+      {
+        "file": "1984-SPINE.jpg",
+        "url": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg7wdpox5q10a5",
+        "variant": "SPINE",
+        "source": "https://shopee.com.br/1984-George-Orwell-i.874884600.58200004465"
+      }
+    ]
+  },
+  {
+    "id": "avesso",
+    "source": "https://www.amazon.com.br/dp/8535933395",
+    "images": [
+      {
+        "file": "avesso-MAIN.jpg",
+        "url": "https://m.media-amazon.com/images/I/81p29WCHFaL.jpg",
+        "variant": "MAIN"
+      },
+      {
+        "file": "avesso-IN01.jpg",
+        "url": "https://m.media-amazon.com/images/I/71mC9dwfeRL.jpg",
+        "variant": "IN01"
+      },
+      {
+        "file": "avesso-IN02.jpg",
+        "url": "https://m.media-amazon.com/images/I/71kfPuJwazL.jpg",
+        "variant": "IN02"
+      },
+      {
+        "file": "avesso-IN03.jpg",
+        "url": "https://m.media-amazon.com/images/I/71kSsyD+AoL.jpg",
+        "variant": "IN03"
+      },
+      {
+        "file": "avesso-IN04.jpg",
+        "url": "https://m.media-amazon.com/images/I/71gzwrwkUZL.jpg",
+        "variant": "IN04"
+      },
+      {
+        "file": "avesso-IN05.jpg",
+        "url": "https://m.media-amazon.com/images/I/71sT4T6a4xL.jpg",
+        "variant": "IN05"
+      },
+      {
+        "file": "avesso-IN06.jpg",
+        "url": "https://m.media-amazon.com/images/I/71vGzkpeurL.jpg",
+        "variant": "IN06"
+      },
+      {
+        "file": "avesso-IN07.jpg",
+        "url": "https://m.media-amazon.com/images/I/81xSw70YMeL.jpg",
+        "variant": "IN07"
+      },
+      {
+        "file": "avesso-IN08.jpg",
+        "url": "https://m.media-amazon.com/images/I/71nRhqAMmbL.jpg",
+        "variant": "IN08"
+      },
+      {
+        "file": "avesso-BACK.jpg",
+        "url": "https://images.tcdn.com.br/img/img_prod/1073155/o_avesso_da_pele_10751_2_42c07f1daa66f923b61f48d1f5db60d2.jpg",
+        "variant": "BACK",
+        "source": "https://www.megalivros.com.br/ficcao/o-avesso-da-pele"
+      }
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+---
+import FlameCard from './FlameCard.astro';
+---
+<section class="prehistoric" id="dinossauros" aria-labelledby="prehistoric-title">
+  <dinosaur-popup>
+    <div class="prehistoric-stage">
+      <blaze-effect aria-hidden="true"><canvas class="blaze-output"></canvas><div class="blaze-content"></div></blaze-effect>
+      <canvas data-dinosaur-canvas aria-label="Livro pop-up tridimensional: um tiranossauro de papel se desdobra em uma floresta densa." role="img"></canvas>
+      <img class="prehistoric-fallback" src={`${import.meta.env.BASE_URL}dinosaurs/popup-reference.webp`} width="1000" height="783" loading="lazy" alt="Livro pop-up aberto com um grande dinossauro de papel e pequenas figuras articuladas."/>
+      <div class="prehistoric-vignette" aria-hidden="true"></div>
+      <header class="prehistoric-heading">
+        <h2 id="prehistoric-title"><span class="paper-title">A próxima</span><span class="title-page">página</span><em>está viva.</em></h2>
+        <p class="prehistoric-intro">Uma floresta adormecida.<br/>Um gigante esperando para acordar.</p>
+      </header>
+      <p class="scene-signature">MUNDOS DE PAPEL<span>LIVROS POP-UP</span></p>
+      <span class="scene-edition">UMA VIAGEM À PRÉ-HISTÓRIA</span>
+      <FlameCard/>
+      <div class="prehistoric-footer">
+        <div class="prehistoric-caption"><span data-dino-chapter>01 — O COMEÇO</span><p data-dino-caption>Todo um mundo. Dentro de um livro.</p></div>
+      </div>
+    </div>
+  </dinosaur-popup>
+</section>
+<style>
+  .prehistoric{position:relative;background:#152b26;color:#f4ead2;isolation:isolate;scroll-margin-top:57px}
+  dinosaur-popup{display:block;position:relative;height:360svh}
+  .prehistoric-stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(ellipse at 73% 32%,#a7855660,transparent 45%),linear-gradient(#213d38,#506054 45%,#152b26 80%)}
+  blaze-effect{position:absolute;z-index:3;pointer-events:none;inset:0;display:block;overflow:hidden} blaze-effect .blaze-output{position:absolute;inset:0;width:100%;height:100%;opacity:1} blaze-effect .blaze-content{display:none}
+  .prehistoric-heading,.prehistoric-edition,.prehistoric-footer{z-index:4!important}
+  canvas,.prehistoric-vignette,.prehistoric-heading,.prehistoric-edition,.prehistoric-footer{z-index:2}
+  canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}
+  dinosaur-popup[data-ready] canvas{opacity:1}
+  .prehistoric-fallback{position:absolute;width:min(740px,68vw);height:78%;object-fit:contain;right:4%;bottom:4%;mix-blend-mode:screen;opacity:.75}
+  dinosaur-popup[data-ready] .prehistoric-fallback{display:none}
+  .prehistoric-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#071c224d,transparent 45%),linear-gradient(0deg,#081b1ae0,transparent 22%,transparent 83%,#10242255)}
+  .prehistoric-heading{position:absolute;left:max(32px,calc((100vw - 1180px)/2));top:42px;max-width:430px;pointer-events:none;text-shadow:0 2px 25px #0b252a66}
+  .prehistoric-heading .eyebrow{font-size:9px;letter-spacing:2px;color:#c4d4b8;margin:0 0 20px}
+  .prehistoric-heading h2{font-size:clamp(36px,4.25vw,62px);font-weight:500;line-height:1.04;letter-spacing:-2.7px;margin:0}
+  .prehistoric-heading h2 em{color:#dfc58b}
+  .prehistoric-intro{font-size:12px;line-height:1.8;color:#c2cebd;margin-top:20px}
+  .prehistoric-edition{position:absolute;right:max(32px,calc((100vw - 1180px)/2));top:48px;font-size:8px;letter-spacing:2.1px;color:#d5ddc28c;writing-mode:vertical-rl}
+  .prehistoric-footer{position:absolute;left:max(32px,calc((100vw - 1180px)/2));right:max(32px,calc((100vw - 1180px)/2));bottom:30px;display:flex;align-items:end;justify-content:space-between;gap:32px}
+  .prehistoric-caption span{font-size:8px;letter-spacing:2px;color:#d5b875}
+  .prehistoric-caption p{font-family:Georgia,serif;font-size:18px;margin:9px 0 0;line-height:1.4}
+  .prehistoric-scrub{display:grid;gap:8px;width:190px;font-size:10px;letter-spacing:.5px;color:#e6dcc6}
+  .prehistoric-scrub>span:first-child{display:flex;justify-content:space-between}
+  .prehistoric-scrub input{width:100%;height:12px;margin:0;accent-color:#d8b67a;cursor:ew-resize}
+  .prehistoric-scrub-note{font-size:9px;color:#a7b9a5;letter-spacing:0}
+  @media(max-width:700px){
+    dinosaur-popup{height:330svh}
+    .prehistoric-stage{min-height:560px}
+    .prehistoric-heading{left:24px;top:32px;max-width:290px}
+    .prehistoric-heading h2{font-size:39px;letter-spacing:-1.8px}
+    .prehistoric-heading .eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:14px}
+    .prehistoric-intro{font-size:11px;margin-top:15px}
+    .prehistoric-edition{right:17px;top:36px;font-size:7px}
+    .prehistoric-footer{left:24px;right:24px;bottom:24px;gap:14px;align-items:start;flex-direction:column}
+    .prehistoric-caption p{font-size:16px;margin-top:6px}
+    .prehistoric-scrub{width:100%;grid-template-columns:110px 1fr;align-items:center;gap:14px}
+    .prehistoric-scrub-note{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){dinosaur-popup{height:auto}.prehistoric-stage{position:relative;top:0}.prehistoric-scrub{display:none}canvas{transition:none}}
+  .prehistoric-heading{left:auto;right:15%;top:7%;width:390px;max-width:39%;text-align:right}
+  .prehistoric-heading h2{font-family:Georgia,serif;font-size:clamp(48px,5.2vw,86px);font-weight:400;line-height:.97;letter-spacing:-3px}
+  .paper-title{display:inline-block;padding:13px 20px 19px;color:#171a15;background:#d9c6a0 url('/dinosaurs/interior-spread.webp') center/260%;transform:rotate(-2deg);clip-path:polygon(2% 5%,12% 2%,22% 5%,36% 1%,48% 4%,61% 1%,75% 4%,89% 2%,98% 6%,100% 91%,88% 96%,77% 93%,64% 99%,51% 95%,37% 98%,23% 95%,10% 99%,0 94%)}
+  .paper-title{white-space:nowrap;background-size:650%;background-position:55% 35%;font-size:.83em}
+  .paper-note{background-size:850%;background-position:55% 35%}
+  .title-page{display:block;margin-right:7%;margin-top:-4px}.prehistoric-heading h2 em{display:block;font-size:.85em;margin-top:8px;color:#d9ba7c}
+  .prehistoric-intro{font:16px/1.65 Georgia,serif;margin-top:24px;text-align:left;margin-left:20%;color:#ede4cf}
+  .scene-signature{position:absolute;top:5.5%;left:5%;z-index:4;font:10px/1.6 system-ui;letter-spacing:4px;color:#f0e9d7}.scene-signature span{display:block;border-top:1px solid #c4b68e77;margin-top:7px;padding-top:7px;font-size:9px}
+  .scene-edition{position:absolute;left:5%;top:19%;writing-mode:vertical-rl;font:9px/1.5 system-ui;letter-spacing:3px;z-index:4;border-top:1px solid #c4b68e;padding-top:25px}
+  .paper-note{--paper-edge:polygon(0 3%,16% 1%,28% 4%,41% 0,60% 3%,78% 0,100% 3%,98% 35%,100% 62%,97% 98%,78% 96%,55% 100%,30% 97%,4% 100%,1% 65%);position:absolute;z-index:4;width:210px;color:#29271d;filter:drop-shadow(2px 4px 2px #0005) drop-shadow(8px 18px 10px #0007)}
+  .paper-note::before{content:"";position:absolute;inset:3px -1px -3px 1px;background:#a89168;clip-path:var(--paper-edge)}
+  .note-sheet{position:relative;padding:27px 24px 30px;clip-path:var(--paper-edge);background:linear-gradient(125deg,#fff3d04d,transparent 42%,#76522228 80%,#fff3d099),url('/dinosaurs/interior-spread.webp') 55% 35%/850%;box-shadow:inset 0 2px 2px #fff5ddcc,inset 0 -3px 3px #73563155}
+  .paper-note strong{position:relative;z-index:1;font:23px/1.05 Georgia,serif}.paper-note p{position:relative;z-index:1;font:11px/1.5 system-ui;margin-top:13px}.note-sheet>span{position:absolute;right:10px;bottom:12px;font-size:82px;opacity:.23;transform:rotate(-22deg)}.note-left{left:12%;top:41%;transform:perspective(800px) rotateY(7deg) rotate(-9deg)}.note-right{left:61%;bottom:17%;transform:perspective(800px) rotateY(-9deg) rotate(9deg)}
+  .binder-clip{position:absolute;right:32px;top:-9px;width:29px;height:28px;background:linear-gradient(100deg,#0a1014,#39454a 38%,#121c22 50%,#28363b 92%);border:1px solid #67706b;border-radius:2px 2px 4px 4px;box-shadow:2px 4px 3px #0007,inset 0 -3px 1px #03080b;transform:rotate(-5deg)}
+  .binder-clip::before,.binder-clip::after{content:"";position:absolute;bottom:-2px;width:3px;height:27px;border:1px solid #b5b9a7;border-radius:2px;background:#344047}.binder-clip::before{left:2px}.binder-clip::after{right:2px}
+  .binder-clip b{position:absolute;width:15px;height:31px;left:6px;top:-28px;border:2px solid #aaa991;border-bottom:0;border-radius:9px 9px 2px 2px;box-shadow:1px 0 1px #0d151b,inset 1px 0 1px #e7ddbc;transform:perspective(50px) rotateX(-18deg)}
+  .note-left{width:245px;filter:drop-shadow(2px 4px 1px #0008) drop-shadow(12px 24px 12px #0009)}
+  .note-left::before{inset:3px -2px -4px 1px;background:linear-gradient(140deg,#e6d1a8,#87724b 85%,#d0b88b)}
+  .note-left .note-sheet{padding:30px 27px 35px;background:linear-gradient(125deg,#fff1c97a,transparent 35%,#7a532c26 73%,#fff0cc9c),url('/dinosaurs/interior-spread.webp') 55% 35%/850%;box-shadow:inset 0 3px 2px #fff1d5,inset -3px -4px 5px #84643f66}
+  .note-metal-clip{position:absolute;left:21px;top:-35px;width:48px;height:62px;overflow:visible;z-index:3;filter:drop-shadow(3px 5px 2px #0009);transform:rotate(-5deg)}
+  .note-left .binder-clip{right:auto;left:27px}
+  .note-sheet>span{display:none}
+  .note-sheet::after{content:"";position:absolute;right:5px;bottom:8px;width:37%;height:80%;background:url('/dinosaurs/fern-overlay.svg') center/contain no-repeat;filter:brightness(.5);opacity:.65;transform:rotate(-13deg)}
+  .note-left{transform:translate(-105%,-88%) rotate(-9deg);width:235px}
+  .note-right{bottom:auto;transform:translate(-25%,-55%) rotate(9deg);width:225px}
+  .note-sheet{padding-right:62px}.note-left .note-sheet{padding-right:65px}
+  .prehistoric-footer{opacity:0;pointer-events:none}
+  .prehistoric-vignette{background:linear-gradient(0deg,#061311b0,transparent 32%),linear-gradient(90deg,#04100e66,transparent 30%,#04101b33);z-index:3}
+  @media(max-width:1000px){.prehistoric-heading{right:13%;width:330px}.note-left{left:7%;width:150px}.note-right{left:56%;width:150px}.paper-note strong{font-size:19px}}
+  @media(max-width:700px){.prehistoric-heading{top:9%;right:6%;max-width:80%;width:310px}.prehistoric-heading h2{font-size:46px;letter-spacing:-1.5px}.prehistoric-intro{font-size:12px;margin-top:14px}.scene-signature{left:6%;top:3%;font-size:8px}.scene-signature span{font-size:7px}.scene-edition,.paper-note{display:none}}
+</style>
+<script>import '../scripts/dinosaur-popup';import '../scripts/blaze-effect';</script>

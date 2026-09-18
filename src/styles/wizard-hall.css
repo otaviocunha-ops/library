@@ -1,0 +1,22 @@
+.reading-room.wizard-hall{position:relative;isolation:isolate;width:100%;max-width:none;height:max(800px,100svh);min-height:800px;margin:0;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#48506c,#221a16 70%);color:#f6ebd4}
+.wizard-hall magic-scene{position:absolute;inset:0;display:block;z-index:0;pointer-events:none}
+.wizard-hall magic-scene canvas{width:100%;height:100%;display:block}
+.reading-room.wizard-hall{height:auto;min-height:calc(100svh + 560px);overflow:visible}
+.wizard-sticky{position:sticky;top:0;height:max(800px,100svh);overflow:hidden;isolation:isolate}
+.wizard-hall .reading-book{translate:0 var(--book-camera-y,0px)}
+@media(max-width:700px){.reading-room.wizard-hall{height:auto!important;min-height:1410px!important}.wizard-sticky{height:850px}}
+@media(prefers-reduced-motion:reduce){.reading-room.wizard-hall{min-height:100svh}.wizard-sticky{position:relative}}
+.wizard-hall::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0b080844,transparent 40%,#09070922),linear-gradient(0deg,#08050766,transparent 22%)}
+.reading-room.wizard-hall .center-heading{position:absolute;left:19%;top:14%;text-align:left;width:400px;z-index:3;pointer-events:none;text-shadow:0 3px 20px #090605}
+.wizard-hall .center-heading h2{font:400 clamp(32px,2.65vw,45px)/1.06 Georgia,serif;letter-spacing:-1.6px}
+.wizard-hall .center-heading h2 em{color:#dfc797}
+.wizard-hall .center-heading .eyebrow{color:#d3bf98;font-size:9px;letter-spacing:1.8px;margin-bottom:22px}
+.wizard-hall .wizard-invitation{position:absolute;z-index:3;left:19%;top:32%;font:20px/1.5 Georgia,serif;color:#e4dac7;pointer-events:none;text-shadow:0 2px 14px #100b08}
+.wizard-invitation span{display:block;color:#b6a079;font-size:18px;margin-top:22px;letter-spacing:3px}
+.wizard-hall .reading-book{position:absolute;z-index:2;width:min(640px,56vw,76svh);max-width:none;left:50%;bottom:19%;transform:translateX(-50%);margin:0;filter:drop-shadow(0 10px 6px #11070199)}
+.reading-room.wizard-hall glass-book{padding-top:0}
+.wizard-hall .center-heading,.wizard-hall .wizard-invitation{transition:opacity .35s}
+.wizard-hall:has(glass-book:not([data-at-cover])) .center-heading,.wizard-hall:has(glass-book:not([data-at-cover])) .wizard-invitation{opacity:0}
+@media(prefers-reduced-motion:reduce){.wizard-hall .center-heading,.wizard-hall .wizard-invitation{transition:none}}
+@media(max-width:1100px){.reading-room.wizard-hall .center-heading,.wizard-hall .wizard-invitation{left:8%}.wizard-hall .reading-book{width:68vw}.wizard-hall .wizard-invitation{font-size:16px;top:32%}}
+@media(max-width:700px){.reading-room.wizard-hall{height:850px;min-height:850px}.reading-room.wizard-hall .center-heading{left:7%;top:8%;width:86%;text-align:center}.wizard-hall .center-heading h2{font-size:36px}.wizard-hall .wizard-invitation{left:0;top:24%;width:100%;text-align:center;font-size:15px}.wizard-invitation span{margin-top:10px}.wizard-hall .reading-book{left:50%;width:94vw;bottom:23%}}

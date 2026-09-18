@@ -1,0 +1,37 @@
+<div class="midnight-collage">
+  <div class="sheet-wrap"><div class="paper title-paper"><h2 id="midnight-title">Algumas<br/>histórias<br/><em>brilham<br/>no escuro.</em></h2></div></div>
+  <div class="moth-wrap" aria-hidden="true"><div class="paper moth-paper">
+    <svg viewBox="0 0 160 150" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M80 72Q45 27 9 32Q12 76 67 87Q30 77 30 105Q57 119 78 88M80 72Q115 27 151 32Q148 76 93 87Q130 77 130 105Q103 119 82 88"/>
+      <path d="M77 71Q80 62 83 71L82 105L79 110Z M78 68Q62 49 68 47M82 68Q98 49 92 47"/>
+      {[0,1,2,3,4,5,6].map(i=><g><path d={`M76 81Q${25+i*6} ${40+i*4} ${15+i*7} ${37+i*5}M84 81Q${135-i*6} ${40+i*4} ${145-i*7} ${37+i*5}`}/><path d={`M75 88L${35+i*5} ${103+i%2*5}M85 88L${125-i*5} ${103+i%2*5}`}/></g>)}
+      <path d="M20 36Q31 72 69 80M140 36Q129 72 91 80M43 116Q62 126 70 140M118 17Q108 24 111 41M107 25l-9-5m13 13 11-4"/>
+      <ellipse cx="44" cy="61" rx="7" ry="4" transform="rotate(35 44 61)"/><ellipse cx="116" cy="61" rx="7" ry="4" transform="rotate(-35 116 61)"/>
+    </svg>
+  </div><span class="tape"></span></div>
+  <div class="moon-wrap" aria-hidden="true"><div class="paper moon-paper"><svg viewBox="0 0 80 80"><path d="M52 10A29 29 0 1 0 66 58A29 29 0 0 1 52 10Z" fill="none" stroke="currentColor" stroke-width="2"/>{Array.from({length:28},(_,i)=><circle cx={21+(i*13)%29} cy={22+(i*17)%37} r=".8" fill="currentColor"/>)}</svg></div></div>
+  <div class="caption-wrap"><p class="paper caption-paper">Na Biblioteca da Meia-Noite,<br/>cada livro guarda um mundo<br/>que só desperta quando<br/>tudo ao redor adormece.</p></div>
+</div>
+<style>
+ .midnight-collage{position:absolute;z-index:6;top:7%;left:8%;width:430px;max-width:36vw;pointer-events:none;color:#252219;isolation:isolate;transform:scale(.78);transform-origin:top left}
+ .paper{background-color:#e7d9bc;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23947748' opacity='.23' filter='url(%23n)' d='M0 0h200v200H0z'/%3E%3C/svg%3E"),radial-gradient(ellipse at 40% 20%,#fff8e7aa,transparent 75%);clip-path:polygon(1% 3%,8% 2%,11% 3%,18% 1%,25% 2%,30% 0,36% 2%,42% 1%,48% 2%,54% 0,61% 2%,69% 1%,75% 3%,83% 1%,90% 2%,98% 1%,97% 9%,100% 15%,98% 23%,99% 31%,97% 37%,99% 46%,98% 54%,100% 62%,98% 72%,99% 81%,97% 89%,99% 97%,91% 98%,84% 97%,77% 100%,69% 98%,60% 99%,53% 97%,45% 99%,37% 98%,30% 100%,23% 98%,16% 99%,10% 97%,2% 99%,3% 90%,1% 82%,2% 74%,0 65%,2% 58%,1% 50%,2% 41%,0 34%,2% 27%,1% 18%)}
+ .paper{background-image:linear-gradient(115deg,#a7824a22,transparent 33%,#fff4d93b 49%,#876a3526 51%,transparent 54%),url('/dinosaurs/interior-spread.webp');background-size:100% 100%,650% auto;background-position:center,55% 35%;background-blend-mode:multiply;transition:background-color 1s,color 1s,text-shadow 1s;box-shadow:inset 0 0 25px #805a3744,inset 1px 2px 2px #fff7de}
+ .caption-paper{background-position:center,58% 25%}.moth-paper{background-position:center,56% 34%}
+ .moon-paper svg{height:auto;aspect-ratio:1}.sheet-wrap{transform:rotate(-5deg);filter:drop-shadow(3px 9px 7px #0007)}
+ .title-paper{padding:40px 32px 62px;box-shadow:inset 0 0 45px #8d693a33}
+ .midnight-collage h2{font:400 clamp(35px,3.8vw,64px)/.94 Georgia,serif;letter-spacing:-2px;margin:0;text-shadow:none}
+ .midnight-collage h2 em{color:#8a5d10;font-weight:400}
+ .midnight-collage h2,.midnight-collage h2 em{transition:color 1s,text-shadow 1s}
+ :global(.midnight-room[data-dark]) .paper{background-color:#354136;color:#dceac6;box-shadow:inset 0 0 30px #060f0bb0}
+ :global(.midnight-room[data-dark]) h2{color:#eef9d8;text-shadow:0 0 3px #d8efba88,0 0 12px #b5e58d66,0 0 25px #96d27533}
+ :global(.midnight-room[data-dark]) h2 em{color:#d9edaf;text-shadow:0 0 4px #dbf3b7aa,0 0 16px #afd96b88,0 0 32px #8fb45344}
+ :global(.midnight-room[data-dark]) .caption-paper{color:#e3efcf;text-shadow:0 0 4px #d0edab99,0 0 10px #add47677}
+ @media(prefers-reduced-motion:reduce){.paper,.midnight-collage h2,.midnight-collage h2 em{transition:none}}
+ .moth-wrap{position:absolute;width:37%;right:-15%;top:1%;transform:rotate(14deg);filter:drop-shadow(2px 5px 4px #0005)}
+ .moth-paper{padding:6px;color:#655b45;background-color:#cbbfa7}.moth-paper svg{display:block;width:100%;height:auto}
+ .tape{position:absolute;right:15%;top:-11%;width:24%;height:30%;background:#ddd5b7a8;transform:rotate(14deg);clip-path:polygon(4% 0,95% 4%,100% 96%,0 100%);box-shadow:inset 0 0 5px #fff5}
+ .moon-wrap{position:absolute;width:24%;left:-11%;bottom:7%;transform:rotate(-19deg);filter:drop-shadow(2px 5px 4px #0005)}.moon-paper{padding:12px;background-color:#d0c1a2;color:#5b5444}.moon-paper svg{display:block;width:100%}
+ .caption-wrap{position:relative;width:73%;margin:-35px -12% 0 auto;transform:rotate(5deg);filter:drop-shadow(3px 7px 5px #0007)}.caption-paper{padding:23px 20px;margin:0;font:13px/1.55 'Courier New',monospace;letter-spacing:-.3px;background-color:#d9cbae}
+ @media(max-width:1000px){.midnight-collage{left:7%;max-width:39vw}.title-paper{padding:30px 25px 52px}.caption-paper{font-size:10px;padding:18px 14px}}
+ @media(max-width:700px){.midnight-collage{top:25px;left:9%;width:250px;max-width:63vw}.midnight-collage h2{font-size:35px;letter-spacing:-1px}.title-paper{padding:24px 22px 40px}.caption-paper{font-size:9px;padding:16px 12px}.caption-wrap{width:87%;margin-top:-24px}.moon-paper{padding:7px}}
+</style>

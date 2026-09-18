@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "meia-noite",
+    "asin": "6558380544",
+    "source": "https://www.amazon.com.br/dp/6558380544",
+    "image": "https://m.media-amazon.com/images/I/81iqH8dpjuL.jpg",
+    "bytes": 386629,
+    "title": "A Biblioteca da Meia-Noite: 1 | Amazon.com.br",
+    "nativeResolution": [
+      1763,
+      2560
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  },
+  {
+    "slug": "hobbit",
+    "asin": "8595084742",
+    "source": "https://www.amazon.com.br/dp/8595084742",
+    "image": "https://m.media-amazon.com/images/I/91M9xPIf10L.jpg",
+    "bytes": 939440,
+    "title": "O Hobbit + pôster | Amazon.com.br",
+    "nativeResolution": [
+      1646,
+      2560
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  },
+  {
+    "slug": "duna",
+    "asin": "857657313X",
+    "source": "https://www.amazon.com.br/dp/857657313X",
+    "image": "https://m.media-amazon.com/images/I/81zN7udGRUL.jpg",
+    "bytes": 453904,
+    "title": "Duna: livro 1 | Amazon.com.br",
+    "nativeResolution": [
+      1781,
+      2560
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  },
+  {
+    "slug": "pequeno-principe",
+    "asin": "8595081514",
+    "source": "https://www.amazon.com.br/dp/8595081514",
+    "image": "https://m.media-amazon.com/images/I/81TmOZIXvzL.jpg",
+    "bytes": 288719,
+    "title": "O Pequeno Príncipe - Capa Comum| Amazon.com.br",
+    "nativeResolution": [
+      1725,
+      2560
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  },
+  {
+    "slug": "1984",
+    "asin": "8535914846",
+    "source": "https://www.amazon.com.br/dp/8535914846",
+    "image": "https://m.media-amazon.com/images/I/819js3EQwbL.jpg",
+    "bytes": 278000,
+    "title": "1984 - Tradução de Alexandre Hubner e Heloisa Jahn | Amazon.com.br",
+    "nativeResolution": [
+      1386,
+      2144
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  },
+  {
+    "slug": "avesso",
+    "asin": "8535933395",
+    "source": "https://www.amazon.com.br/dp/8535933395",
+    "image": "https://m.media-amazon.com/images/I/81p29WCHFaL.jpg",
+    "title": "O avesso da pele – Vencedor Jabuti 2021 | Amazon.com.br",
+    "nativeResolution": [
+      1654,
+      2480
+    ],
+    "renderResolution": [
+      2560,
+      3840
+    ]
+  }
+]

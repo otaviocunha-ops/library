@@ -1,0 +1,46 @@
+---
+import GlassBook from '../components/GlassBook.astro';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>GlassBook — páginas de vidro</title></head>
+<body>
+<main>
+  <h1>GlassBook <span>Páginas de vidro</span></h1>
+  <GlassBook duration={1600} blur={30}>
+    <article class="screen dawn">
+      <div class="landscape"><div class="sun"></div><div class="ridge back"></div><div class="ridge front"></div></div>
+      <div class="topline"><span>01 — AMANHECER</span><span>06:24</span></div>
+      <div class="caption"><p>UM LUGAR. QUATRO MOMENTOS.</p><h2>O dia começa.</h2><span>A luz encontra um novo caminho.</span></div>
+    </article>
+    <article class="screen dusk">
+      <div class="landscape"><div class="sun"></div><div class="ridge back"></div><div class="ridge front"></div></div>
+      <div class="topline"><span>02 — ENTARDECER</span><span>18:42</span></div>
+      <div class="caption"><p>UM LUGAR. QUATRO MOMENTOS.</p><h2>A noite chega.</h2><span>O mesmo horizonte, outra atmosfera.</span></div>
+    </article>
+    <article class="screen bluehour">
+      <div class="landscape"><div class="sun"></div><div class="ridge back"></div><div class="ridge front"></div></div>
+      <div class="topline"><span>03 — HORA AZUL</span><span>19:10</span></div>
+      <div class="caption"><p>UM LUGAR. QUATRO MOMENTOS.</p><h2>O tempo desacelera.</h2><span>A última luz atravessa o vidro.</span></div>
+    </article>
+    <article class="screen moonlight">
+      <div class="landscape"><div class="sun"></div><div class="ridge back"></div><div class="ridge front"></div></div>
+      <div class="topline"><span>04 — LUAR</span><span>23:48</span></div>
+      <div class="caption"><p>UM LUGAR. QUATRO MOMENTOS.</p><h2>O silêncio fica.</h2><span>Mais uma página da mesma paisagem.</span></div>
+    </article>
+  </GlassBook>
+</main>
+</body>
+</html>
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#11141b;color:#f0f2f6;font-family:system-ui,sans-serif}main{max-width:960px;margin:0 auto;padding:48px 24px}h1{font-size:18px;font-weight:500;display:flex;justify-content:space-between;align-items:center;margin:0 0 24px}h1 span{font-size:11px;color:#8d96a6;font-weight:400}
+  .screen{height:100%;width:100%;position:relative;overflow:hidden;color:#fff7e8;background:#d98d66;user-select:none}.landscape{position:absolute;inset:0;background:linear-gradient(180deg,#6d7d93,#e0ab8b 58%,#e7b587)}.sun{position:absolute;left:67%;top:19%;width:15%;aspect-ratio:1;border-radius:50%;background:#fff3bf;box-shadow:0 0 100px #ffd99199}.ridge{position:absolute;width:130%;height:68%;bottom:-22%;left:-15%;border-radius:45% 60% 0 0;transform:rotate(-12deg);background:linear-gradient(155deg,#a36553,#4a3d4e)}.ridge.back{bottom:-8%;left:24%;transform:rotate(18deg);background:linear-gradient(135deg,#bf8870,#775c65)}.dusk .landscape{background:linear-gradient(180deg,#102e50,#5c6689 54%,#d29289)}.dusk .sun{background:#e5eaf4;box-shadow:0 0 80px #c1d9fa44}.dusk .ridge.front{background:linear-gradient(155deg,#344f70,#14263d)}.dusk .ridge.back{background:linear-gradient(135deg,#717791,#354a68)}.topline{position:relative;display:flex;justify-content:space-between;padding:7%;font-size:10px;letter-spacing:2px}.caption{position:absolute;left:7%;bottom:12%;right:7%;text-shadow:0 2px 20px #0003}.caption p{font-size:8px;letter-spacing:2px;margin:0 0 13px}.caption h2{font-family:Georgia,serif;font-size:clamp(26px,5vw,62px);font-weight:400;letter-spacing:-2px;margin:0 0 13px}.caption>span{font-size:12px;opacity:.8}@media(max-width:560px){main{padding:28px 16px}.topline{font-size:8px;letter-spacing:1px}.caption p{font-size:6px;margin-bottom:8px}.caption h2{letter-spacing:-1px;margin-bottom:7px}.caption>span{font-size:9px}h1 span{font-size:9px}}
+  .bluehour .landscape{background:linear-gradient(180deg,#122c59,#7883b5 60%,#c6a2b2)}
+  .bluehour .sun{background:#e8eaff;box-shadow:0 0 70px #c7d3ff44}
+  .bluehour .ridge.front{background:linear-gradient(155deg,#42527b,#20263c)}
+  .bluehour .ridge.back{background:linear-gradient(135deg,#8b86a4,#4e587c)}
+  .moonlight .landscape{background:linear-gradient(180deg,#080f22,#354362 60%,#7d7c96)}
+  .moonlight .sun{background:#e8ebef;box-shadow:0 0 100px #c9d4ee55}
+  .moonlight .ridge.front{background:linear-gradient(155deg,#243044,#0e1624)}
+  .moonlight .ridge.back{background:linear-gradient(135deg,#5b6174,#253046)}
+</style>

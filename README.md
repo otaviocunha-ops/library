@@ -4,6 +4,7 @@ A página inicial agora apresenta a livraria Fólio, com seis livros reais, rend
 
 ## Página e interações
 
+
 - `src/pages/index.astro`: página editorial, galerias, catálogo, experiência de folhear, dúvidas e detalhes das edições.
 - `src/styles/storefront.css`: composição responsiva, navegação fixa, estados, animações e movimento reduzido.
 - `src/scripts/storefront.ts`: busca por título/autor, filtros por gênero, lista de leitura em localStorage, diálogos, menu móvel, galerias e cenas de rolagem.

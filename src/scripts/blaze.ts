@@ -612,7 +612,7 @@ export function createBlaze(
 
   function frame(now: number) {
     if (destroyed) return;
-    if (!visible) {
+    if (!visible || document.hidden) {
       running = false;
       return;
     }
@@ -628,11 +628,15 @@ export function createBlaze(
   }
 
   function start() {
-    if (destroyed || running || !visible) return;
+    if (destroyed || running || !visible || document.hidden) return;
     running = true;
     lastTime = performance.now();
     raf = requestAnimationFrame(frame);
   }
+
+  function pause() {cancelAnimationFrame(raf);raf=0;running=false;}
+  function onVisibilityChange() {if(document.hidden)pause();else start();}
+  document.addEventListener("visibilitychange",onVisibilityChange);
 
   wake = start;
   start();
@@ -652,7 +656,7 @@ export function createBlaze(
 
   const intersection = new IntersectionObserver((entries) => {
     visible = entries[entries.length - 1]?.isIntersecting ?? true;
-    if (visible) start();
+    if (visible) start();else pause();
   });
   intersection.observe(output);
 
@@ -681,6 +685,7 @@ export function createBlaze(
     destroy() {
       destroyed = true;
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange",onVisibilityChange);
       observer.disconnect();
       intersection.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);

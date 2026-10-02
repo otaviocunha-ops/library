@@ -1,3 +1,4 @@
+import {freezeLocalTransforms} from './scene-optimization';
 import {AdditiveBlending,Sprite,SpriteMaterial,CanvasTexture,CylinderGeometry,DoubleSide,Group,Mesh,MeshBasicMaterial,PlaneGeometry,SRGBColorSpace} from 'three';
 import {createVegetation} from './prehistoric-vegetation';
 import {createTrees} from './prehistoric-trees';
@@ -9,6 +10,7 @@ export function createPrehistoricForest(onTextureReady?:()=>void){
  const root=new Group();
  // Specialist assets share the same ground datum and leave the reading clearing open.
  const vegetation=createVegetation(onTextureReady),trees=createTrees(onTextureReady),stones=createRocks(onTextureReady);
+ for(const staticRoot of [vegetation,trees,stones])freezeLocalTransforms(staticRoot);
  root.add(vegetation,trees,stones);
  const models=loadForestModels(root,onTextureReady);
  stones.visible=false;

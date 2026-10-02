@@ -1,7 +1,8 @@
-import {LineSegments,LineBasicMaterial,TextureLoader,InstancedBufferAttribute,Group,Mesh,MeshStandardMaterial,MeshBasicMaterial,PlaneGeometry,CylinderGeometry,InstancedMesh,Object3D,Color,BufferGeometry,Float32BufferAttribute,Vector3,Vector2,DoubleSide,CanvasTexture,SRGBColorSpace,RepeatWrapping} from 'three';
+import {LineSegments,LineBasicMaterial,TextureLoader,InstancedBufferAttribute,Group,Mesh,MeshStandardMaterial,MeshBasicMaterial,PlaneGeometry,CylinderGeometry,InstancedMesh,Object3D,Color,BufferGeometry,Float32BufferAttribute,Matrix4,Vector3,Vector2,DoubleSide,CanvasTexture,SRGBColorSpace,RepeatWrapping} from 'three';
 /** A deep broadleaf woodland: tapered branching trunks, dense individual curved leaves,
  * three depth layers and per-leaf GPU gusts. All geometry stays beyond the window. */
 export function createLibraryExterior(base:string){
+ let disposed=false;
  const root=new Group();root.name='Volumetric broadleaf woodland';root.userData.noShadow=true;
  let seed=91248;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967295;};
  const skyMaterial=new MeshBasicMaterial({color:'#b8d2d2'}),sky=new Mesh(new PlaneGeometry(34,19),skyMaterial);sky.position.set(0,4,-16);root.add(sky);
@@ -32,6 +33,7 @@ export function createLibraryExterior(base:string){
  for(let i=0;i<128*256;i++)random();
  const bark=new MeshStandardMaterial({color:'#ffffff',roughness:.94,normalScale:new Vector2(.85,.85),aoMapIntensity:.65});
  const ready=Promise.all(['color','normal','roughness','ao'].map(name=>new TextureLoader().loadAsync(`${base}textures/library/bark/${name}.jpg`))).then(maps=>{
+  if(disposed){maps.forEach(map=>map.dispose());return;}
   for(const map of maps){map.wrapS=map.wrapT=RepeatWrapping;map.anisotropy=8;}
   maps[0].colorSpace=SRGBColorSpace;
   [bark.map,bark.normalMap,bark.roughnessMap,bark.aoMap]=maps;bark.needsUpdate=true;
@@ -101,7 +103,21 @@ export function createLibraryExterior(base:string){
  branchGeo.setAttribute('barkUv',new InstancedBufferAttribute(barkUvs,4));
  const dummy=new Object3D(),up=new Vector3(0,1,0),branches=new InstancedMesh(branchGeo,bark,branchData.length);
  branchData.forEach(({a,b,r},i)=>{dummy.position.copy(a).add(b).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());dummy.scale.set(r,a.distanceTo(b),r);dummy.updateMatrix();branches.setMatrixAt(i,dummy.matrix);});branches.castShadow=true;root.add(branches);
- const canopy=new InstancedMesh(geo,leaves,leafData.length);leafData.forEach(({p,s,c},i)=>{dummy.position.copy(p);dummy.rotation.set(random()*Math.PI,random()*Math.PI*2,random()*Math.PI*2);dummy.scale.setScalar(s);dummy.updateMatrix();canopy.setMatrixAt(i,dummy.matrix);canopy.setColorAt(i,c);});canopy.frustumCulled=false;root.add(canopy);
+ // Spatial batches retain every leaf and its original transform/colour. Conservative
+ // wind bounds let each camera/shadow frustum skip entire invisible tree regions.
+ const regions=new Map<string,{matrix:Matrix4;color:Color}[]>();
+ leafData.forEach(({p,s,c})=>{
+  dummy.position.copy(p);dummy.rotation.set(random()*Math.PI,random()*Math.PI*2,random()*Math.PI*2);dummy.scale.setScalar(s);dummy.updateMatrix();
+  const key=`${Math.floor(p.x/2)}:${Math.floor(p.z/2)}`,region=regions.get(key)||[];
+  region.push({matrix:dummy.matrix.clone(),color:c});regions.set(key,region);
+ });
+ for(const [key,region] of regions){
+  const canopy=new InstancedMesh(geo,leaves,region.length);canopy.name=`Woodland leaves ${key}`;
+  region.forEach(({matrix,color},i)=>{canopy.setMatrixAt(i,matrix);canopy.setColorAt(i,color);});
+  canopy.computeBoundingBox();canopy.computeBoundingSphere();
+  // Maximum displacement is < 0.08 m at the largest authored leaf scale.
+  canopy.boundingBox!.expandByScalar(.15);canopy.boundingSphere!.radius+=.15;root.add(canopy);
+ }
 
  const rainGeometry=new BufferGeometry(),rainPositions=new Float32Array(900*6);
  const drops=Array.from({length:900},()=>({x:random()*11-5.5,y:random()*9,z:-3.1-random()*7,speed:3+random()*3}));
@@ -111,7 +127,7 @@ export function createLibraryExterior(base:string){
  const nightSky=new Color('#071021'),flashSky=new Color('#adc5ed'),nightBark=new Color('#526783'),flashBark=new Color('#ffffff');
  leaves.emissive.set('#3b567d');
  let nextFlash=5,flashStart=-100,lastTime=0,audio:AudioContext|undefined;
- const unlock=()=>{audio??=new AudioContext();if(audio.state==='suspended')void audio.resume();};
+ const unlock=()=>{if(disposed)return;audio??=new AudioContext();if(audio.state==='suspended')void audio.resume();};
  // Browser sound permission is obtained through the visitor's first interaction.
  document.addEventListener('pointerdown',unlock,{once:true});
  const thunder=(muffle:number)=>{
@@ -127,7 +143,7 @@ export function createLibraryExterior(base:string){
   source.start(start);source.stop(start+duration);
   source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();};
  };
- return {root,ready,update(time:number,dark:number){
+ return {root,ready,dispose(){disposed=true;document.removeEventListener('pointerdown',unlock);if(audio)void audio.close();},update(time:number,dark:number){
   wind.value=time*1.6;
   if(time-lastTime>1)nextFlash=time+4;
   if(time>nextFlash){flashStart=time;nextFlash=time+9+random()*12;thunder(dark);}

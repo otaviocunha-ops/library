@@ -21,6 +21,7 @@ export function createLibraryGhost(root:Group,clipping:Plane[],cords:ReturnType<
  let elapsed=0,last=0,lastPush=-1;
  return {mischief,update(now:number,darkness:number,reduced:boolean,visible:boolean){
   const dt=last?Math.min(now-last,.05):0;last=now;if(visible&&!reduced)elapsed+=dt;
+  if(!visible){ghost.visible=false;mischief.update(0,reduced,false,cords.dragging,next);return false;}
   const t=elapsed,visit=Math.floor(t/9),index=visit%3,phase=(t%9)/9;
   cords.ghostTarget(index,target);cords.ghostTarget((index+2)%3,previous);
   const travel=Math.min(1,phase/.32),blend=travel*travel*(3-2*travel);

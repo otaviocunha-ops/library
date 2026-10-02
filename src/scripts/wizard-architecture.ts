@@ -20,7 +20,7 @@ export function createWizardArchitecture(){
  for(let y=0;y<256;y++)for(let x=0;x<256;x++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const shade=162+(seed/4294967296-.5)*27+7*Math.sin(x*.035+y*.022);const p=(y*256+x)*4;data.data.set([shade,shade-7,shade-18,255],p);}ctx.putImageData(data,0,0);
  const stoneMap=new T.CanvasTexture(surface);stoneMap.colorSpace=T.SRGBColorSpace;stoneMap.wrapS=stoneMap.wrapT=T.RepeatWrapping;
  const rockMap=loader.load(base+'dinosaurs/textures/marble_rock_01_diff_4k.jpg');rockMap.colorSpace=T.SRGBColorSpace;rockMap.anisotropy=4;
- const rockBump=loader.load(base+'dinosaurs/textures/marble_rock_01_disp_4k.png');
+ const rockBump=loader.load(base+'dinosaurs/textures/marble_rock_01_disp_4k-lossless.webp');
  stoneMap.dispose();
  const stones=['#9c9180','#a39888','#b0a390','#a39885'].map(color=>new T.MeshStandardMaterial({color,map:rockMap,bumpMap:rockBump,bumpScale:.045,roughness:.96}));
  const add=(geometry:T.BufferGeometry,material:T.Material,position:T.Vector3,quaternion=new T.Quaternion())=>{geometry.applyMatrix4(new T.Matrix4().compose(position,quaternion,new T.Vector3(1,1,1)));const group=batches.get(material)||[];group.push(geometry);batches.set(material,group);};

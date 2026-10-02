@@ -1,4 +1,4 @@
-import {Box3,BoxGeometry,BufferGeometry,CanvasTexture,DoubleSide,Float32BufferAttribute,Group,MathUtils,Mesh,MeshStandardMaterial,PlaneGeometry,Shape,ShapeGeometry,ShapeUtils,RepeatWrapping,SRGBColorSpace,Vector2,Vector3} from 'three';
+import {Matrix4,Box3,BoxGeometry,BufferGeometry,CanvasTexture,DoubleSide,Float32BufferAttribute,Group,MathUtils,Mesh,MeshStandardMaterial,PlaneGeometry,Shape,ShapeGeometry,ShapeUtils,RepeatWrapping,SRGBColorSpace,Vector2,Vector3} from 'three';
 
 export function seeded(seed:number){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 const ease=(p:number,a:number,b:number)=>MathUtils.smoothstep(p,a,b);
@@ -83,6 +83,7 @@ export function createDinosaurBook(onTextureReady?:()=>void){
   }
   return mesh;
  };
+ const pendingImages:HTMLImageElement[]=[];
  const halves=[new Group(),new Group()];root.add(...halves);
  halves.forEach((half,i)=>{
   const sign=i?1:-1,x=sign*.90;
@@ -91,7 +92,7 @@ export function createDinosaurBook(onTextureReady?:()=>void){
   // Separate signature edges retain a bound-book profile while the cover moves.
   for(let k=0;k<9;k++)add(half,new BoxGeometry(1.775,.0015,2.354),edge,x,-.021+k*.009,0);
   const pageMap=paperArt(i);
-  const spreadImage=new Image();
+  const spreadImage=new Image();pendingImages.push(spreadImage);
   spreadImage.onload=()=>{
    // Allocate a new texture: an already-uploaded WebGL texture cannot
    // change dimensions when the full-resolution artwork finishes loading.
@@ -123,6 +124,8 @@ export function createDinosaurBook(onTextureReady?:()=>void){
  const creature=new Group();creature.name='Folded tyrannosaur';creature.position.set(0,.074,0);insert.add(creature);
  const foldedBounds=new Box3();
  const foldedPoint=new Vector3();
+ const inverseInsert=new Matrix4(),foldedMatrix=new Matrix4();
+ const foldedMeshes:Mesh[]=[];
  const body=new Group();creature.add(body);
  const wings=[new Group(),new Group()];body.add(...wings);
  wings.forEach((wing,i)=>{const sign=i?1:-1;
@@ -195,10 +198,14 @@ export function createDinosaurBook(onTextureReady?:()=>void){
    add(hinge,new PlaneGeometry(piece.w,h),material,0,h/2,0);
    hinge.rotation.x=-Math.PI/2;
   }
-  onTextureReady?.();
+  previousProgress=-1;onTextureReady?.();
  };
  elementsImage.src=`${import.meta.env.BASE_URL}dinosaurs/popup-elements.webp`;
- return {root,update(progress:number){
+ creature.traverse(object=>{if(object instanceof Mesh)foldedMeshes.push(object);});
+ let previousProgress=-1;
+ return {root,dispose(){for(const image of [...pendingImages,coverImage,elementsImage])image.onload=null;},update(progress:number){
+  if(progress===previousProgress)return;
+  previousProgress=progress;
   const open=ease(progress,.04,.42),rise=ease(open,0,1),roar=ease(progress,.53,.88);
   halves[0].rotation.z=-(1-open)*(Math.PI-.07);
   halves[0].position.y=.155*(1-open);
@@ -218,14 +225,13 @@ export function createDinosaurBook(onTextureReady?:()=>void){
   // scene placement), then pack it onto the right page while folded.
   insert.scale.set(1,1,1);insert.position.set(0,0,0);
   insert.updateMatrixWorld(true);
-  const inverseInsert=insert.matrixWorld.clone().invert();
+  inverseInsert.copy(insert.matrixWorld).invert();
   foldedBounds.makeEmpty();
-  creature.traverse(object=>{
-   if(!(object instanceof Mesh))return;
+  for(const object of foldedMeshes){
    const positions=object.geometry.getAttribute('position');
-   const matrix=inverseInsert.clone().multiply(object.matrixWorld);
-   for(let i=0;i<positions.count;i++)foldedBounds.expandByPoint(foldedPoint.fromBufferAttribute(positions,i).applyMatrix4(matrix));
-  });
+   foldedMatrix.multiplyMatrices(inverseInsert,object.matrixWorld);
+   for(let i=0;i<positions.count;i++)foldedBounds.expandByPoint(foldedPoint.fromBufferAttribute(positions,i).applyMatrix4(foldedMatrix));
+  }
   const spread=ease(open,.50,1);
   const width=foldedBounds.max.x-foldedBounds.min.x;
   insert.scale.x=MathUtils.lerp(Math.min(1,1.5/width),1,spread);

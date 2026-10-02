@@ -1,21 +1,19 @@
+import {disposeObjectResources as disposeTree,freezeLocalTransforms,instanceStaticMeshes} from './scene-optimization';
 import * as T from 'three';
 import {createGLTFLoader} from './gltf-loader';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import {createWizardArchitecture} from './wizard-architecture';
 import {replica,createBanners} from './wizard-details';
 
-function disposeTree(root:T.Object3D){
- const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>();
- root.traverse(o=>{const mesh=o as T.Mesh;if(mesh.geometry)geometries.add(mesh.geometry);if(mesh.material)for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material]){materials.add(m);for(const v of Object.values(m))if(v instanceof T.Texture)textures.add(v);}});
- geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
-}
+
 class MagicScene extends HTMLElement{
  private stop?:()=>void;
+ private syncLoop?:()=>void;
  connectedCallback(){
   if(this.stop)return;
   let alive=true,visible=false,started=false,initCleanup=()=>{};
   const start=()=>{if(started)return;started=true;initCleanup=this.initialize(()=>alive,()=>visible);};
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();},{rootMargin:'250px'});observer.observe(this);
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();this.syncLoop?.();},{rootMargin:'0px'});observer.observe(this);
   this.stop=()=>{alive=false;observer.disconnect();initCleanup();};
  }
  private initialize(alive:()=>boolean,visible:()=>boolean){
@@ -24,7 +22,7 @@ class MagicScene extends HTMLElement{
   try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});}catch{this.dataset.error='webgl';return()=>{};}
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene();scene.background=new T.Color('#373a3b');scene.fog=new T.Fog('#55534b',16,40);
-  scene.add(createWizardArchitecture());
+  const architecture=createWizardArchitecture();instanceStaticMeshes(architecture);freezeLocalTransforms(architecture);scene.add(architecture);
   const camera=new T.PerspectiveCamera(39,1,.1,60);camera.position.set(0,2.45,9);camera.lookAt(0,1.65,0);
   scene.add(new T.HemisphereLight('#ced5dc','#6b5038',.95));
   const moon=new T.DirectionalLight('#c2d4e3',.45);moon.position.set(1,7,-6);scene.add(moon);
@@ -65,13 +63,15 @@ class MagicScene extends HTMLElement{
    gltf.scene.traverse(o=>{if(/^(Embroidered|Ashlar|Gothic|Column|Arch|Window|Hall.floor|House.banner|Gold.braid)/i.test(o.name))o.visible=false;});
    let table:T.Object3D|undefined,books:T.Object3D|undefined,books2:T.Object3D|undefined,candle:T.Object3D|undefined;
    gltf.scene.traverse(o=>{if(/^Table.orientation/i.test(o.name))table=o;if(/^occult-books/i.test(o.name))books=o;if(/^books-magnifier/i.test(o.name))books2=o;if(/^candle[._]?glb$/i.test(o.name))candle=o;});
+   const furniture=new T.Group();scene.add(furniture);
    if(table&&books&&books2){for(let row=0;row<4;row++)for(const x of [-3.45,0,3.45]){
-    const z=-5-row*2.8,desk=replica(table,2.55,true);desk.position.set(x,-.68,z);scene.add(desk);
-    const stack=replica(row%2?books:books2,.72);stack.position.set(x-.48,-.66,z);stack.rotation.y=(row%3-.8)*.13;scene.add(stack);
-    const second=replica(row%2?books2:books,.52);second.position.set(x+.6,-.66,z+.12);second.rotation.y=.3;scene.add(second);
+    const z=-5-row*2.8,desk=replica(table,2.55,true);desk.position.set(x,-.68,z);furniture.add(desk);
+    const stack=replica(row%2?books:books2,.72);stack.position.set(x-.48,-.66,z);stack.rotation.y=(row%3-.8)*.13;furniture.add(stack);
+    const second=replica(row%2?books2:books,.52);second.position.set(x+.6,-.66,z+.12);second.rotation.y=.3;furniture.add(second);
    }}
-   if(candle){candles.forEach(({g,f},i)=>{const detailed=replica(candle,.48+(i%3)*.045);g.add(detailed);f.position.y=.56+(i%3)*.045;});}
-   scene.add(gltf.scene);this.dataset.ready='';
+   if(candle){candles.forEach(({g,f},i)=>{const detailed=replica(candle!, .48+(i%3)*.045);freezeLocalTransforms(detailed);g.add(detailed);f.position.y=.56+(i%3)*.045;});}
+   instanceStaticMeshes(furniture);freezeLocalTransforms(furniture);
+   instanceStaticMeshes(gltf.scene);freezeLocalTransforms(gltf.scene);scene.add(gltf.scene);this.dataset.ready='';this.syncLoop?.();
   },undefined,error=>{this.dataset.error='model';console.error('Unable to load wizard hall',error);});
   const flameCanvas=document.createElement('canvas');flameCanvas.width=64;flameCanvas.height=64;const fc=flameCanvas.getContext('2d')!;
   const flame=fc.createRadialGradient(32,32,0,32,32,32);flame.addColorStop(0,'#fff9dd');flame.addColorStop(.18,'#ffe0a0');flame.addColorStop(.42,'#ffad4266');flame.addColorStop(1,'#ff850000');fc.fillStyle=flame;fc.fillRect(0,0,64,64);
@@ -83,21 +83,27 @@ class MagicScene extends HTMLElement{
   const section=this.closest<HTMLElement>('.wizard-hall')!,stage=this.closest<HTMLElement>('.wizard-sticky')!;
   const onScroll=()=>{const rect=section.getBoundingClientRect();const run=Math.max(1,section.offsetHeight-stage.offsetHeight);scrollTarget=T.MathUtils.clamp(-rect.top/run,0,1);};
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  const resize=()=>{const w=this.clientWidth,h=this.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<700?12:9;camera.updateProjectionMatrix();};const ro=new ResizeObserver(resize);ro.observe(this);resize();
+  let width=0,height=0;
+  const resize=()=>{const w=this.clientWidth,h=this.clientHeight;if(!w||!h||w===width&&h===height)return;width=w;height=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<700?12:9;camera.updateProjectionMatrix();};const ro=new ResizeObserver(resize);ro.observe(this);resize();
   const fixed=new URLSearchParams(location.search).get('magicTime');
-  renderer.setAnimationLoop(now=>{if(!visible()||document.hidden){last=0;return;}const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!motion.matches)time+=dt;const t=fixed!==null?Number(fixed)||0:time;
+  const basePoint=new T.Vector3();let bookCameraY='';
+  const frame=(now:number)=>{if(!visible()||document.hidden){last=0;return;}const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!motion.matches)time+=dt;const t=fixed!==null?Number(fixed)||0:time;
    scrollCurrent=T.MathUtils.lerp(scrollCurrent,motion.matches?0:scrollTarget,1-Math.exp(-4*dt));
    // Same pinned descent and dolly as the Midnight Library, scaled to this room.
-   const ratio=(this.clientWidth<700?12:9)/3.5;
-   camera.position.set(0,2.45+T.MathUtils.lerp(.24,-.18,scrollCurrent)*ratio,(this.clientWidth<700?12:9)+T.MathUtils.lerp(.15,-.1,scrollCurrent)*ratio);camera.lookAt(0,1.65,0);
+   const ratio=(width<700?12:9)/3.5;
+   camera.position.set(0,2.45+T.MathUtils.lerp(.24,-.18,scrollCurrent)*ratio,(width<700?12:9)+T.MathUtils.lerp(.15,-.1,scrollCurrent)*ratio);camera.lookAt(0,1.65,0);
    // Keep the HTML reader resting on its 3D presentation base during the dolly.
-   camera.updateMatrixWorld();const basePoint=new T.Vector3(0,.15,.4).project(camera);
-   stage.style.setProperty('--book-camera-y',`${(1-basePoint.y)*this.clientHeight*.5-this.clientHeight*.81}px`);
+   camera.updateMatrixWorld();basePoint.set(0,.15,.4).project(camera);
+   const nextBookCameraY=`${(1-basePoint.y)*height*.5-height*.81}px`;
+   if(bookCameraY!==nextBookCameraY){bookCameraY=nextBookCameraY;stage.style.setProperty('--book-camera-y',bookCameraY);}
    banners.update(motion.matches?0:t);
    candles.forEach(({g,f,y},i)=>{g.position.y=y+(motion.matches?0:Math.sin(t*.6+i*2.1)*.06);g.rotation.z=motion.matches?0:Math.sin(t*.4+i)*.025;f.scale.x=.2+(motion.matches?0:Math.sin(t*5+i)*.015);});warm.intensity=14+(motion.matches?0:Math.sin(t*3)*.35);
    candlePools.forEach((light,i)=>{light.intensity=11+(motion.matches?0:.35*Math.sin(t*2.7+i));});renderer.render(scene,camera);
-  });
-  return()=>{renderer.setAnimationLoop(null);window.removeEventListener('scroll',onScroll);ro.disconnect();key.shadow.map?.dispose();windowLight.shadow.map?.dispose();disposeTree(scene);renderer.dispose();};
+  };
+  let running=false;
+  this.syncLoop=()=>{const active=alive()&&visible()&&!document.hidden;if(active===running)return;running=active;last=0;renderer.setAnimationLoop(active?frame:null);};
+  document.addEventListener('visibilitychange',this.syncLoop);this.syncLoop();
+  return()=>{if(this.syncLoop)document.removeEventListener('visibilitychange',this.syncLoop);this.syncLoop=undefined;renderer.setAnimationLoop(null);window.removeEventListener('scroll',onScroll);ro.disconnect();key.shadow.map?.dispose();windowLight.shadow.map?.dispose();disposeTree(scene);renderer.dispose();};
  }
  disconnectedCallback(){this.stop?.();this.stop=undefined;}
 }

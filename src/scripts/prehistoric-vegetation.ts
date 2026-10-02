@@ -26,7 +26,7 @@ export function createVegetation(onTextureReady?:()=>void):Group {
  for(let i=1;i<15;i++)for(const side of [-1,1]){const y=i*17;f.beginPath();f.moveTo(128,y);f.bezierCurveTo(128+side*35,y+3,128+side*74,y+19,128+side*128,y+34);f.stroke();}
  f.strokeStyle='#d4d7a7aa';f.lineWidth=2;f.beginPath();f.moveTo(128,0);f.lineTo(128,256);f.stroke();
  const leafMap=texture(foliage.el),leafMaterial=new MeshStandardMaterial({map:leafMap,bumpMap:leafMap,bumpScale:.008,roughness:.66,side:DoubleSide,color:'#b0bc8b'});
- applyScannedMaterial(leafMaterial,{map:'plants_0001_color_2k.jpg',alphaMap:'plants_0001_opacity_2k.jpg',normalMap:'plants_0001_normal_opengl_2k.png',roughnessMap:'plants_0001_roughness_2k.jpg'},[1,1],.008,onTextureReady);
+ applyScannedMaterial(leafMaterial,{map:'plants_0001_color_2k.jpg',alphaMap:'plants_0001_opacity_2k.jpg',normalMap:'plants_0001_normal_opengl_2k-lossless.webp',roughnessMap:'plants_0001_roughness_2k.jpg'},[1,1],.008,onTextureReady);
  // A curved, ridged blade with smooth normals instead of a flat triangular card.
  const leafGeometry=new BufferGeometry(),pos:number[]=[],uv:number[]=[],indices:number[]=[];const rows=12;
  for(let i=0;i<=rows;i++){const t=i/rows,w=Math.pow(Math.sin(t*Math.PI),.8)*.19;for(let j=0;j<3;j++){const side=j-1;pos.push(side*w,Math.sin(t*Math.PI)*.12-t*t*.18+(side===0?.018*Math.sin(t*Math.PI):0),t);uv.push(j/2,t);}}

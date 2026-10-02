@@ -27,7 +27,7 @@ function stoneMaterial(volcanic:boolean,onTextureReady?:()=>void){
  for(let i=0;i<1300;i++){const x=r()*size,y=r()*size;ctx.fillStyle=r()>.65?'rgba(176,180,157,.24)':'rgba(18,25,23,.20)';ctx.fillRect(x,y,.5+r()*2,.5+r()*1.4);}
  const texture=(canvas:HTMLCanvasElement,srgb=false)=>{const map=new CanvasTexture(canvas);map.wrapS=map.wrapT=RepeatWrapping;map.anisotropy=4;if(srgb)map.colorSpace=SRGBColorSpace;return map;};
  const material=new MeshStandardMaterial({map:texture(colour,true),bumpMap:texture(relief),bumpScale:volcanic?.13:.065,roughness:.94,metalness:0,vertexColors:!volcanic});
- applyScannedMaterial(material,{map:'dark_rock_diff_4k.jpg',bumpMap:'dark_rock_disp_4k.png'},[2,2],.065,onTextureReady);
+ applyScannedMaterial(material,{map:'dark_rock_diff_4k.jpg',bumpMap:'dark_rock_disp_4k-lossless.webp'},[2,2],.065,onTextureReady);
  return material;
 }
 

@@ -1,5 +1,6 @@
+import {disposeObjectResources as releaseTree} from './scene-optimization';
 import {createLibraryReaderTransfer} from './library-reader-transfer';
-import { createMidnightLibrary } from './midnight-library';
+import type {createMidnightLibrary} from './midnight-library';
 import { addSpine, addOriginalBack, createShelf, shelfX, shelfOrder, shelfDepthScale, shelfSpan } from './library-shelf';
 import {
   ACESFilmicToneMapping, Light, PCFShadowMap, RectAreaLight, CanvasTexture, DirectionalLight, Group, HemisphereLight, MathUtils, Mesh,
@@ -7,7 +8,7 @@ import {
   SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
   type Material, type Object3D, type Texture, type WebGLRenderTarget,
 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {createGLTFLoader} from './gltf-loader';
 import { createCoverFinish } from './cover-finish';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -15,12 +16,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 type Book={id:string;root:Object3D;cover:Object3D;home:Vector3;roll:number;yaw:number;emissiveMaterials:MeshStandardMaterial[]};
 type Gesture={id:number;x:number;y:number;hit:string|null;started:boolean;yaw:number;pitch:number;touch:boolean};
 
-function releaseTree(tree:Object3D,retired:Material[]=[]){
-  const geometry=new Set<Mesh['geometry']>(),materials=new Set<Material>(retired),textures=new Set<Texture>();
-  tree.traverse(object=>{if(object instanceof Mesh){geometry.add(object.geometry);(Array.isArray(object.material)?object.material:[object.material]).forEach(m=>materials.add(m));}});
-  materials.forEach(material=>{Object.values(material).forEach(value=>{if(value?.isTexture)textures.add(value as Texture);});material.dispose();});
-  geometry.forEach(g=>g.dispose());textures.forEach(t=>t.dispose());
-}
 
 class InteractiveBooks extends HTMLElement {
   private abort?:AbortController;
@@ -76,6 +71,7 @@ class InteractiveBooks extends HTMLElement {
   private readingDim=0;
   private readerTransfer?:ReturnType<typeof createLibraryReaderTransfer>;
   private libraryRoom?:ReturnType<typeof createMidnightLibrary>;
+  private libraryLoading=false;
   private midnightYaw=-.18;
   private midnightPitch=0;
   private parallaxTarget=new Vector2();
@@ -411,7 +407,7 @@ class InteractiveBooks extends HTMLElement {
       RectAreaLightUniformsLib.init();
       const softbox=new RectAreaLight(0xfff9ee,2.4,3,4);softbox.position.set(-2,2,3);softbox.lookAt(0,0,0);this.scene.add(softbox);
       this.camera.position.set(0,.9,3.5);this.camera.lookAt(0,0,0);this.resize();
-      const gltf=await new GLTFLoader().loadAsync(this.dataset.model!);
+      const gltf=await createGLTFLoader().loadAsync(this.dataset.model!);
       if(signal.aborted){releaseTree(gltf.scene);return;}
       this.model=gltf.scene;this.scene.add(gltf.scene);
       const single=this.hasAttribute('data-single');
@@ -465,7 +461,6 @@ class InteractiveBooks extends HTMLElement {
       if(this.parallax){
         for(const book of this.books){let spine:Object3D|undefined;book.root.traverse(object=>{if(/spine$/.test(object.name))spine=object;});const width=spine ? Math.abs(spine.position.x)*2+.004 : .65;addSpine(book.root,book.id,width);addOriginalBack(book.root,book.id,width);}
         this.shelf=createShelf(import.meta.env.BASE_URL);this.scene.add(this.shelf);
-        this.libraryRoom=createMidnightLibrary(import.meta.env.BASE_URL);this.scene.add(this.libraryRoom.root);await this.libraryRoom.ready;this.readerTransfer=createLibraryReaderTransfer();
         this.scene.traverse(object=>{if(object instanceof Mesh){object.castShadow=!object.userData.contact&&!object.userData.noCastShadow;object.receiveShadow=!object.userData.contact;}});
       }
       // Scene membership is fixed after loading: avoid walking the room on each frame.
@@ -478,6 +473,21 @@ class InteractiveBooks extends HTMLElement {
     }catch{
       if(!signal.aborted){this.ready=false;this.fallback();this.releaseGraphics();}
     }finally{if(!signal.aborted)this.loading=false;}
+  }
+
+  private async loadLibrary(){
+    if(this.libraryRoom||this.libraryLoading||!this.abort)return;
+    this.libraryLoading=true;const signal=this.abort.signal;
+    try{
+      const {createMidnightLibrary}=await import('./midnight-library');
+      if(signal.aborted)return;
+      const room=createMidnightLibrary(import.meta.env.BASE_URL);this.libraryRoom=room;this.scene.add(room.root);
+      await room.ready;
+      if(signal.aborted)return;
+      room.root.traverse(object=>{if(object instanceof Mesh){object.castShadow=!object.userData.contact&&!object.userData.noCastShadow;object.receiveShadow=!object.userData.contact;}});
+      this.readerTransfer=createLibraryReaderTransfer();this.draw();
+    }catch(error){if(!signal.aborted)console.warn('Unable to load the reading library',error);}
+    finally{this.libraryLoading=false;}
   }
 
   private titlePage(id:string){
@@ -571,6 +581,11 @@ class InteractiveBooks extends HTMLElement {
   private animateFrame(time:number){
     this.frame=0;if(!this.ready||!this.visible||!this.renderer)return;
     if(this.scrollDirty){this.scrollDirty=false;this.measureScroll?.();}
+    if(this.parallax&&this.nightTop<innerHeight*3&&this.nightBottom>0)void this.loadLibrary();
+    if(this.parallax&&this.nightBottom<=0){
+      const travelling=this.libraryRoom&&this.readerTransfer?.update(this.libraryRoom.root,this.camera,this.nightTop,this.nightBottom,this.reduced.matches);
+      if(!travelling){this.canvas.style.visibility='hidden';return;}
+    }
     const dt=Math.min(.05,Math.max(.001,(time-this.lastTime)/1000));this.lastTime=time;
     let unsettled=false;
     const approach=(current:number,target:number,speed=12)=>{
@@ -592,7 +607,7 @@ class InteractiveBooks extends HTMLElement {
       this.pendantDim=approach(this.pendantDim,this.pendantOff?1:0,3.5);
       this.readingDim=approach(this.readingDim,this.readingOff?1:0,3.5);
       const darkness=(this.curtainClosure*.5+this.pendantDim*.3+this.readingDim*.2)*nightBlend;
-      if(this.libraryRoom?.update(this.curtainClosure,this.nightTop<innerHeight&&this.nightBottom>0?1:0,this.nightAnchor,this.reduced.matches,this.pendantDim,this.readingDim))unsettled=true;
+      if(!this.libraryLoading&&this.libraryRoom?.update(this.curtainClosure,this.nightTop<innerHeight&&this.nightBottom>0?1:0,this.nightAnchor,this.reduced.matches,this.pendantDim,this.readingDim))unsettled=true;
       for(const light of this.dayLights)light.intensity=approach(light.intensity,light.userData.dayIntensity*(1-.78*nightBlend)*(1-.985*darkness),5);
       this.scene.environmentIntensity=approach(this.scene.environmentIntensity,.38*(1-.6*nightBlend)*(1-.97*darkness),5);
       if(this.shelf){this.shelf.visible=true;this.shelf.scale.setScalar(shelfFit);this.shelf.position.y=lift;this.shelfBooks.forEach(root=>{const i=root.userData.shelfIndex,selected=this.shelfSelected===i;
@@ -659,7 +674,7 @@ class InteractiveBooks extends HTMLElement {
     if(cameraZoom!==this.camera.zoom){this.camera.zoom=cameraZoom;this.camera.updateProjectionMatrix();}
     this.camera.updateMatrixWorld();
     this.libraryRoom?.clip(this.camera,Math.max(0,this.nightTop),Math.min(innerHeight,this.nightBottom),innerHeight);
-    const readerTravelling=this.libraryRoom&&this.readerTransfer?.update(this.libraryRoom.root,this.camera,this.nightTop,this.nightBottom,this.reduced.matches);
+    const readerTravelling=this.nightTop<innerHeight&&this.libraryRoom&&this.readerTransfer?.update(this.libraryRoom.root,this.camera,this.nightTop,this.nightBottom,this.reduced.matches);
     if(this.parallax){
       this.canvas.style.clipPath=`inset(0px 0 ${readerTravelling?0:Math.max(0,innerHeight-this.nightBottom)}px 0)`;
       this.canvas.style.visibility=readerTravelling||this.nightBottom>0?'visible':'hidden';
@@ -675,6 +690,7 @@ class InteractiveBooks extends HTMLElement {
   private releaseGraphics(){
     this.shelfBooks=[];this.pickRoots=[];this.dayLights=[];
     this.renderWidth=0;this.renderHeight=0;this.renderPixelRatio=0;
+    this.libraryLoading=false;this.keyLight?.shadow.map?.dispose();
     if(this.model)releaseTree(this.model,this.retired);this.retired=[];this.model=undefined;this.books=[];
     if(this.shelf){releaseTree(this.shelf);this.shelf=undefined;}
     this.readerTransfer?.dispose();this.readerTransfer=undefined;

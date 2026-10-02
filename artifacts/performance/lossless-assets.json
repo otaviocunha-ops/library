@@ -1,0 +1,60 @@
+[
+  {
+    "source": "public/models/folio-interactive.glb",
+    "output": "public/models/folio-interactive-lossless.glb",
+    "before": 1920752,
+    "after": 1878688,
+    "compressedViews": 56,
+    "allGeometryBytesIdentical": true,
+    "originalSHA256": "53e9ded2e34849d88fd4952c979dc6d85ea193de6514070f6ea30716708520ad"
+  },
+  {
+    "source": "public/models/glass-book-bound.glb",
+    "output": "public/models/glass-book-bound-lossless.glb",
+    "before": 1682232,
+    "after": 1274504,
+    "compressedViews": 60,
+    "allGeometryBytesIdentical": true,
+    "originalSHA256": "dc30c7cf35e1a5a938270b20d5238999778380cdfb36115ff95c0c9122c2bb57"
+  },
+  {
+    "source": "public/dinosaurs/textures/mud_forest_disp_4k.png",
+    "output": "public/dinosaurs/textures/mud_forest_disp_4k-lossless.webp",
+    "before": 7464010,
+    "after": 4422536,
+    "width": 4096,
+    "height": 4096,
+    "allPixelsIdentical": true,
+    "decodedSHA256": "5610fe7f1047d602db78a0f0eab38fb36ba0dbe7a4b60d6b097066b13637e564"
+  },
+  {
+    "source": "public/dinosaurs/textures/dark_rock_disp_4k.png",
+    "output": "public/dinosaurs/textures/dark_rock_disp_4k-lossless.webp",
+    "before": 2998733,
+    "after": 1738096,
+    "width": 4096,
+    "height": 4096,
+    "allPixelsIdentical": true,
+    "decodedSHA256": "bb4e2141c410218b10d9ddeb5f4ee8aa50c303b614a249c9c7e42f20bcb6df4b"
+  },
+  {
+    "source": "public/dinosaurs/textures/marble_rock_01_disp_4k.png",
+    "output": "public/dinosaurs/textures/marble_rock_01_disp_4k-lossless.webp",
+    "before": 2915149,
+    "after": 1786936,
+    "width": 4096,
+    "height": 4096,
+    "allPixelsIdentical": true,
+    "decodedSHA256": "3f59b00f9554db7130b74864b2baa4def0f2f01bb84b02e16453b73e0b9e211f"
+  },
+  {
+    "source": "public/dinosaurs/textures/plants_0001_normal_opengl_2k.png",
+    "output": "public/dinosaurs/textures/plants_0001_normal_opengl_2k-lossless.webp",
+    "before": 476049,
+    "after": 304888,
+    "width": 2048,
+    "height": 2048,
+    "allPixelsIdentical": true,
+    "decodedSHA256": "75d8d74f98e2a6c55d2e3a8a4ccc189a4e1a3ac8645045b1ccf5d868e00702d3"
+  }
+]

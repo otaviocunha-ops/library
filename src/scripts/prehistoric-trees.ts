@@ -48,7 +48,7 @@ export function createTrees(onTextureReady?:()=>void):Group {
  for(let y=16;y<250;y+=18){lc.lineWidth=.65;lc.beginPath();lc.moveTo(4,y+25);lc.quadraticCurveTo(35,y+13,64,y);lc.quadraticCurveTo(91,y+13,124,y+25);lc.stroke();}
  const leafMap=new CanvasTexture(leafCanvas);leafMap.colorSpace=SRGBColorSpace;
  const leafMaterial=new MeshStandardMaterial({map:leafMap,roughness:.72,side:DoubleSide,color:'#c4d3ab'});
- applyScannedMaterial(leafMaterial,{map:'plants_0001_color_2k.jpg',alphaMap:'plants_0001_opacity_2k.jpg',normalMap:'plants_0001_normal_opengl_2k.png',roughnessMap:'plants_0001_roughness_2k.jpg'},[1,1],.008,onTextureReady);
+ applyScannedMaterial(leafMaterial,{map:'plants_0001_color_2k.jpg',alphaMap:'plants_0001_opacity_2k.jpg',normalMap:'plants_0001_normal_opengl_2k-lossless.webp',roughnessMap:'plants_0001_roughness_2k.jpg'},[1,1],.008,onTextureReady);
  const vertices:number[]=[],uvs:number[]=[];
  const point=(t:number,s:number)=>[Math.sin(Math.PI*t)**.75*.20*s,Math.sin(t*Math.PI)*.085-t*t*.12+(s===0?.025:0),t];
  for(let row=0;row<6;row++)for(const sign of [-1,1]){

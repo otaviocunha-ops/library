@@ -4,7 +4,7 @@ import {
   PlaneGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3, Quaternion, WebGLRenderer,
   OrthographicCamera, WebGLRenderTarget, type Texture, type Object3D,
 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {createGLTFLoader} from './gltf-loader';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createCoverFinish } from './cover-finish';
 import { FlexibleLeaf } from './flexible-leaf';
@@ -133,9 +133,9 @@ const blurFragment = `
 // Several readers can mount at once: download the model a single time, parse it per instance.
 let bookModelData:Promise<ArrayBuffer>|undefined;
 function loadBookModel(){
-  bookModelData??=fetch(`${import.meta.env.BASE_URL}models/glass-book-bound.glb?rev=slim-edges`).then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.arrayBuffer();});
+  bookModelData??=fetch(`${import.meta.env.BASE_URL}models/glass-book-bound-lossless.glb`).then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.arrayBuffer();});
   bookModelData.catch(()=>{bookModelData=undefined;});
-  return bookModelData.then(data=>new GLTFLoader().parseAsync(data,`${import.meta.env.BASE_URL}models/`));
+  return bookModelData.then(data=>createGLTFLoader().parseAsync(data,`${import.meta.env.BASE_URL}models/`));
 }
 
 export class FoldSurface {

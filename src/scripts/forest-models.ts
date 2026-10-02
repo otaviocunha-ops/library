@@ -1,3 +1,4 @@
+import {freezeLocalTransforms,instanceStaticMeshes} from './scene-optimization';
 import {Box3,Group,Mesh,Vector3} from 'three';
 import {createGLTFLoader} from './gltf-loader';
 
@@ -17,16 +18,18 @@ export function loadForestModels(parent:Group,ready?:()=>void){
   place(normalized);ready?.();
  },undefined,error=>console.warn(`Forest asset ${file} unavailable`,error));
  const placements=(file:string,count:number,min:number,max:number)=>load(file,model=>{
+  const placementRoot=new Group();parent.add(placementRoot);
   for(let i=0;i<count;i++){
    const item=model.clone(true),side=i%2?1:-1,depth=Math.floor(i/2);
    item.position.set(side*(2.45+Math.sin(i*2.7)**2*2.7),-1.69,1.8-depth*.72);
    item.rotation.y=i*2.399;item.scale.setScalar(min+(max-min)*(Math.sin(i*4.1)*.5+.5));
-   parent.add(item);
+   placementRoot.add(item);
   }
   if(file==='shrub')for(let i=0;i<18;i++){
    const item=model.clone(true);item.position.set(-12+i*1.4,-1.7,-12-Math.sin(i)*2);
-   item.scale.setScalar(1.8+Math.sin(i*2)**2*1.2);item.rotation.y=i*2.4;parent.add(item);
+   item.scale.setScalar(1.8+Math.sin(i*2)**2*1.2);item.rotation.y=i*2.4;placementRoot.add(item);
   }
+  instanceStaticMeshes(placementRoot);freezeLocalTransforms(placementRoot);
  });
  placements('rock',18,.65,1.65);
  placements('plant',32,.45,1.15);

@@ -22,7 +22,7 @@ export function createGhostMischief(root:Group,ghost:Group){
  const api={
   lampFactor:1,sleeping:false,holdingCursor:false,
   setCamera(value:Camera){camera=value;},
-  bindCup(){if(disposed)return;root.traverse(o=>{if(o instanceof Mesh&&!Array.isArray(o.material)&&o.material instanceof MeshStandardMaterial&&o.material.name==='Ivory glazed porcelain')cup=o;});if(cup){cupHome.copy(cup.position);root.updateWorldMatrix(true,true);cupCenter.copy(root.worldToLocal(new Box3().setFromObject(cup).getCenter(new Vector3())));}},
+  bindCup(){if(disposed)return;root.traverse(o=>{if(o instanceof Mesh&&!Array.isArray(o.material)&&o.material instanceof MeshStandardMaterial&&o.material.name==='Ivory glazed porcelain')cup=o;});if(cup){cup.matrixAutoUpdate=true;cupHome.copy(cup.position);root.updateWorldMatrix(true,true);cupCenter.copy(root.worldToLocal(new Box3().setFromObject(cup).getCenter(new Vector3())));}},
   update(dt:number,reduced:boolean,visible:boolean,dragging:boolean,desired:Vector3){
    enabled=visible&&!reduced&&!document.hidden;
    api.lampFactor=1;api.sleeping=false;api.holdingCursor=false;

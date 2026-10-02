@@ -1,3 +1,4 @@
+export {};
 // Native scroll choreography adapted from the reference's staggered entrances,
 // horizontal galleries and pinned product scenes. No Apple runtime is loaded.
 const one = <T extends Element = HTMLElement>(selector:string) => document.querySelector<T>(selector);
@@ -111,6 +112,7 @@ function setupReveals(){
   reveals.forEach(el=>revealObserver!.observe(el));
 }
 const hero=one<HTMLElement>('.hero')!;
+const heroHasParallax=!!hero.querySelector('[data-parallax]');
 let frame=0;
 const clamp=(n:number,min=0,max=1)=>Math.min(max,Math.max(min,n));
 function paintScroll(){
@@ -119,9 +121,9 @@ function paintScroll(){
     hero.style.removeProperty('--hero-y');hero.style.removeProperty('--hero-scale');return;
   }
   const h=hero.getBoundingClientRect();
-  if(h.bottom>0&&!hero.querySelector('[data-parallax]')){const p=clamp(-h.top/Math.max(1,h.height));hero.style.setProperty('--hero-y',`${p*55}px`);hero.style.setProperty('--hero-scale',String(1+p*.08));}
+  if(h.bottom>0&&!heroHasParallax){const p=clamp(-h.top/Math.max(1,h.height));hero.style.setProperty('--hero-y',`${p*55}px`);hero.style.setProperty('--hero-scale',String(1+p*.08));}
 }
-function queueScroll(){if(!frame)frame=requestAnimationFrame(paintScroll);}
+function queueScroll(){if(heroHasParallax)return;if(!frame)frame=requestAnimationFrame(paintScroll);}
 window.addEventListener('scroll',queueScroll,{passive:true});
 window.addEventListener('resize',()=>{queueScroll();},{passive:true});
 motion.addEventListener('change',()=>{setupReveals();queueScroll();});

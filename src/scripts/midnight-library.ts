@@ -1,11 +1,13 @@
+import {disposeObjectResources,freezeLocalTransforms,instanceStaticMeshes} from './scene-optimization';
 import {createLibraryCords} from './library-cords';
 import {createLibraryGhost} from './library-ghost';
 import {createGLTFLoader} from './gltf-loader';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createLibraryExterior} from './library-exterior';
-import {InstancedMesh,Object3D,Box3,BufferAttribute,CanvasTexture,MeshPhysicalMaterial,Vector2,Vector3,Plane,Camera,PointLight,SpotLight,Group,HemisphereLight,Mesh,MeshStandardMaterial,PlaneGeometry,RectAreaLight,TextureLoader,RepeatWrapping,SRGBColorSpace,LinearSRGBColorSpace,Color} from 'three';
+import {InstancedMesh,Object3D,Box3,BufferAttribute,CanvasTexture,MeshPhysicalMaterial,Vector2,Vector3,Plane,Camera,PointLight,SpotLight,Group,HemisphereLight,Mesh,MeshStandardMaterial,PlaneGeometry,RectAreaLight,TextureLoader,RepeatWrapping,SRGBColorSpace,LinearSRGBColorSpace,Color,Texture} from 'three';
 /** One architectural room, assembled from independently authored Blender components. */
 export function createMidnightLibrary(base:string){
+ let disposed=false;
  const root=new Group();root.name='Folio reading library';root.position.z=-1.25;root.rotation.y=-.10;
  const loader=new TextureLoader(),clipping=[new Plane(),new Plane()];
  const luminous=new Map<MeshStandardMaterial,number>();
@@ -14,6 +16,7 @@ export function createMidnightLibrary(base:string){
  const upholstered=new Set<MeshStandardMaterial>();
  async function applyUpholstery(group:Group){
   const sources=await linenMaps;
+  if(disposed)return;
   group.traverse(object=>{
    if(!(object instanceof Mesh))return;
    for(const material of Array.isArray(object.material)?object.material:[object.material]){
@@ -83,12 +86,13 @@ export function createMidnightLibrary(base:string){
     material.clearcoat=.55;material.clearcoatRoughness=.12;
    }
    if(material instanceof MeshStandardMaterial&&material.emissiveIntensity>0&&material.emissive.getHex()!==0)luminous.set(material,material.name.startsWith('Stained glass')?1.4:material.name==='ReadingShade'?1.25:material.emissiveIntensity);
-   for(const value of Object.values(material))if(value?.isTexture)value.anisotropy=4;
+   for(const value of Object.values(material))if(value instanceof Texture)value.anisotropy=4;
   }
  });}
  // Every component is authored in the same metre-scale coordinate system.
  const ready=Promise.all(['room-shell','rug','poltrona','sofa','bookcases','window'].map(async name=>{
   const {scene}=await createGLTFLoader().loadAsync(`${base}models/library/${name}-web.glb`);
+  if(disposed){disposeObjectResources(scene);return;}
   scene.name=name;
   if(name==='poltrona'||name==='sofa'){
    // Normalize imported units without distorting the supplied model or its materials.
@@ -129,12 +133,14 @@ export function createMidnightLibrary(base:string){
       else if(/velvet|outside/i.test(material.name))material.color.set('#795039');
       else if(/pillow/i.test(material.name))material.color.set('#a17a55');
      }
-     for(const value of Object.values(material))if(value?.isTexture)value.anisotropy=8;
+     for(const value of Object.values(material))if(value instanceof Texture)value.anisotropy=8;
     }
    });
-   root.add(placement);
+   freezeLocalTransforms(placement);root.add(placement);
   }else{
-   prepare(scene);if(name==='room-shell')await applyUpholstery(scene);root.add(scene);
+   prepare(scene);if(name==='room-shell')await applyUpholstery(scene);
+   if(disposed){disposeObjectResources(scene);return;}
+   instanceStaticMeshes(scene,mesh=>/cup/i.test(mesh.name));freezeLocalTransforms(scene);scene.traverse(object=>{if(/cup/i.test(object.name))object.matrixAutoUpdate=true;});root.add(scene);
   }
  }));
  const wood=loader.load(`${base}textures/wood/Wood049_1K-JPG_Color.jpg`);wood.colorSpace=SRGBColorSpace;
@@ -171,7 +177,7 @@ export function createMidnightLibrary(base:string){
    material.clippingPlanes=clipping;material.needsUpdate=true;
   }
  });
- root.add(garden.root);
+ freezeLocalTransforms(garden.root);root.add(garden.root);
  const glass=new MeshPhysicalMaterial({color:'#cbd8d1',transparent:true,opacity:.035,roughness:.18,metalness:.1,clearcoat:.7,depthWrite:false});
  const pane=new Mesh(new PlaneGeometry(2.23,2.03),glass);pane.position.set(.5,.185,-2.20);root.add(pane);
  box(2.95,.024,.032,.5,1.29,-1.94,bronze);
@@ -205,7 +211,7 @@ export function createMidnightLibrary(base:string){
  const clipInside=new Vector3(),clipLeft=new Vector3(),clipRight=new Vector3();
  windowSun.color.set(0xaecaff);
  root.visible=false;
- return {root,cords,dispose:()=>ghost.mischief.dispose(),ready:Promise.all([ready,garden.ready]),clip(camera:Camera,top:number,bottom:number,height:number){
+ return {root,cords,dispose:()=>{disposed=true;ghost.mischief.dispose();garden.dispose();root.traverse(object=>{if(object instanceof SpotLight)object.shadow.map?.dispose();});},ready:Promise.all([ready,garden.ready]),clip(camera:Camera,top:number,bottom:number,height:number){
   ghost.mischief.setCamera(camera);
   const inside=clipInside.set(0,1-(top+bottom)/height,0).unproject(camera);
   for(let i=0;i<2;i++){const y=1-2*(i===0?top:bottom)/height;clipping[i].setFromCoplanarPoints(clipLeft.set(-1,y,0).unproject(camera),clipRight.set(1,y,0).unproject(camera),camera.position);if(clipping[i].distanceToPoint(inside)<0)clipping[i].negate();}
@@ -227,6 +233,7 @@ export function createMidnightLibrary(base:string){
   const ghostMoving=ghost.update(performance.now()/1000,1-remaining,reduced,root.visible);
   lamp.intensity*=ghost.mischief.lampFactor;pendantPool.intensity*=ghost.mischief.lampFactor;
   for(const [material] of luminous)if(material.name!=='ReadingShade')material.emissiveIntensity*=ghost.mischief.lampFactor;
-  return cords.update()||animated||ghostMoving;
+  for(const lightSource of [windowSun,pendantPool,readingPool])lightSource.shadow.autoUpdate=lightSource.intensity>0;
+  return (root.visible&&cords.update())||animated||ghostMoving;
  }};
 }

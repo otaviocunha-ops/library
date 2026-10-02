@@ -1,3 +1,4 @@
+import {disposeObjectResources} from './scene-optimization';
 import type {WebGLRenderer,BufferGeometry,Material,Texture,Mesh} from 'three';
 
 class DinosaurPopup extends HTMLElement {
@@ -30,9 +31,9 @@ class DinosaurPopup extends HTMLElement {
   this.observer=new IntersectionObserver(entries=>{
    this.near=entries[0].isIntersecting;
    if(this.near){void this.start();this.scrollDirty=true;this.draw();}else this.renderer?.setAnimationLoop(null);
-  },{rootMargin:'250px'});this.observer.observe(this);
+  },{rootMargin:'0px'});this.observer.observe(this);
  }
- private draw(){if(this.frame&&this.near&&!document.hidden)this.renderer?.setAnimationLoop(this.frame);}
+ private draw(){if(this.renderer)this.renderer.shadowMap.needsUpdate=true;if(this.frame&&this.near&&!document.hidden)this.renderer?.setAnimationLoop(this.frame);}
  private async start(){
   if(this.loading||this.renderer)return;this.loading=true;
   const lifecycle=this.abort!;
@@ -42,7 +43,7 @@ class DinosaurPopup extends HTMLElement {
    const canvas=this.querySelector<HTMLCanvasElement>('[data-dinosaur-canvas]')!,stage=this.querySelector<HTMLElement>('.prehistoric-stage')!;
    const renderer=this.renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'default'});
    renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
    const scene=new T.Scene();scene.background=new T.Color('#040c13');scene.fog=new T.Fog('#0a1c27',8,32);
    const camera=new T.PerspectiveCamera(35,1,.1,85);
    const book=createDinosaurBook(()=>this.draw()),forest=createPrehistoricForest(()=>this.draw());scene.add(forest.root,book.root);
@@ -63,10 +64,10 @@ class DinosaurPopup extends HTMLElement {
    this.resizeScene=()=>{
     const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(devicePixelRatio||1,1.75);
     if(w!==width||h!==height||dpr!==ratio){width=w;height=h;if(dpr!==ratio){ratio=dpr;renderer.setPixelRatio(ratio);}renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();forest.fit(width<700);volcanicLight.position.x=width<700?-2.7:5.8;}
-    this.scrollDirty=true;this.draw();
+    lastPose=-1;this.scrollDirty=true;this.draw();
    };
    this.resizeObserver=new ResizeObserver(()=>this.resizeScene?.());this.resizeObserver.observe(stage);
-   let target=0;
+   let target=0,lastPose=-1;
    this.frame=()=>{
     if(!this.near||document.hidden||lifecycle.signal.aborted){renderer.setAnimationLoop(null);return;}
     if(this.scrollDirty){
@@ -77,6 +78,7 @@ class DinosaurPopup extends HTMLElement {
     if(Math.abs(this.progress-target)<.0001)this.progress=target;
     const p=this.progress;book.update(p);const eruption=forest.update(p,this.motion.matches,dt);
     volcanicLight.intensity=eruption*15;warmFill.intensity=eruption*.58;
+    if(p!==lastPose||first){renderer.shadowMap.needsUpdate=true;lastPose=p;
     const open=T.MathUtils.smoothstep(p,.1,.75),fit=Math.max(1,1.18/camera.aspect);
     const shake=this.motion.matches?0:Math.sin(p*87)*Math.sin(p*41)*eruption*.018;
     camera.position.set((2.5-open*.65)*fit+shake,(3.3-open*.15)*fit, (7.1+open*.20)*fit);
@@ -88,6 +90,7 @@ class DinosaurPopup extends HTMLElement {
      note.style.left=`${(projectedNote.x*.5+.5)*width}px`;
      note.style.top=`${(-projectedNote.y*.5+.5)*height}px`;
     });
+    }
     renderer.render(scene,camera);
     canvas.dispatchEvent(new Event('dinosaur-render'));
     if(first){first=false;this.setAttribute('data-ready','');}
@@ -97,14 +100,8 @@ class DinosaurPopup extends HTMLElement {
     if(p===target&&this.motion.matches){renderer.setAnimationLoop(null);previousTime=0;}
    };
    this.release=()=>{
-    forest.dispose();
-    renderer.setAnimationLoop(null);const geometries=new Set<BufferGeometry>(),materials=new Set<Material>(),textures=new Set<Texture>();
-    scene.traverse(object=>{
-     const mesh=object as Mesh;if(mesh.geometry)geometries.add(mesh.geometry);
-     if(mesh.material)for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material])materials.add(material);
-    });
-    for(const material of materials){for(const value of Object.values(material))if(value?.isTexture)textures.add(value);material.dispose();}
-    geometries.forEach(g=>g.dispose());textures.forEach(t=>t.dispose());key.shadow.map?.dispose();scene.clear();renderer.dispose();renderer.forceContextLoss();
+    book.dispose();forest.dispose();
+    renderer.setAnimationLoop(null);disposeObjectResources(scene);scene.clear();renderer.dispose();renderer.forceContextLoss();
    };
    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.setAnimationLoop(null);this.removeAttribute('data-ready');},{signal:lifecycle.signal});
    canvas.addEventListener('webglcontextrestored',()=>{first=true;this.draw();},{signal:lifecycle.signal});

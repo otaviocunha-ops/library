@@ -29,5 +29,6 @@ export function createBanners(crestMap:T.Texture){
    surfaces.push({geometry:geo,base:new Float32Array(p.array),phase:x,crest:isCrest});
   }
  }
- return {root,update(t:number){for(const s of surfaces){const p=s.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=s.base[i*3],y=s.base[i*3+1],free=T.MathUtils.clamp((5.8-y)/4.6,0,1);p.setZ(i,.07*Math.cos(x*16)+free*(.085*Math.sin(t*1.25+x*3+y*.8+s.phase)+.035*Math.sin(t*2.1-y*2))+(s.crest?.012:0));}p.needsUpdate=true;s.geometry.computeVertexNormals();}}};
+ let previousTime=NaN;
+ return {root,update(t:number){if(t===previousTime)return;previousTime=t;for(const s of surfaces){const p=s.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=s.base[i*3],y=s.base[i*3+1],free=T.MathUtils.clamp((5.8-y)/4.6,0,1);p.setZ(i,.07*Math.cos(x*16)+free*(.085*Math.sin(t*1.25+x*3+y*.8+s.phase)+.035*Math.sin(t*2.1-y*2))+(s.crest?.012:0));}p.needsUpdate=true;s.geometry.computeVertexNormals();}}};
 }
